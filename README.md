@@ -1,10 +1,10 @@
 <div align="center">
 
-# 🧰 AI Skills
+# 🧰 AI Library
 
-**Uma coleção pessoal de instruções reutilizáveis para agentes de IA**
+**Uma biblioteca pessoal de recursos para trabalhar com IA**
 
-[![Skills](https://github.com/joaovperin/ai-skills/actions/workflows/skills.yml/badge.svg)](https://github.com/joaovperin/ai-skills/actions/workflows/skills.yml)
+[![Skills](https://github.com/joaovperin/ai-library/actions/workflows/skills.yml/badge.svg)](https://github.com/joaovperin/ai-library/actions/workflows/skills.yml)
 [![Agent Skills](https://img.shields.io/badge/formato-Agent%20Skills-0F766E)](https://agentskills.io/specification)
 [![SemVer](https://img.shields.io/badge/versões-SemVer-5755D9)](https://semver.org/lang/pt-BR/)
 
@@ -12,7 +12,7 @@
 
 </div>
 
-Cada skill ensina ao agente como executar uma tarefa recorrente. Por exemplo, ao preparar um aplicativo novo, você pode pedir que ele configure releases e atualizações automáticas sem repetir as decisões de distribuição em cada projeto.
+A coleção começa com skills e poderá incluir agentes e servidores MCP. Cada skill ensina ao agente como executar uma tarefa recorrente. Por exemplo, ao preparar um aplicativo novo, você pode pedir que ele configure releases e atualizações automáticas sem repetir as decisões de distribuição em cada projeto.
 
 O repositório organiza as skills por tema. Cada pasta contém as instruções em `SKILL.md`, sua própria versão e os arquivos auxiliares necessários. Você escolhe quais instalar.
 
@@ -34,7 +34,7 @@ Cole o pedido abaixo em uma sessão local com acesso ao GitHub e ao sistema de a
 
 ```text
 Instale a skill github-auto-updater para meu usuário nesta ferramenta.
-Use https://github.com/joaovperin/ai-skills.git na branch main.
+Use https://github.com/joaovperin/ai-library.git na branch main.
 A pasta da skill é skills/devops/github-auto-updater.
 Revise o conteúdo, confira a versão instalada e siga o README do repositório.
 Preserve alterações locais e informe a versão instalada e o caminho final.
@@ -43,7 +43,7 @@ Preserve alterações locais e informe a versão instalada e o caminho final.
 No Codex com o instalador de skills disponível, também é possível usar o link direto.
 
 ```text
-$skill-installer https://github.com/joaovperin/ai-skills/tree/main/skills/devops/github-auto-updater
+$skill-installer https://github.com/joaovperin/ai-library/tree/main/skills/devops/github-auto-updater
 ```
 
 ### Pelo terminal
@@ -51,8 +51,8 @@ $skill-installer https://github.com/joaovperin/ai-skills/tree/main/skills/devops
 Use Git e Python 3.10 ou superior. Os exemplos usam `python`. Se necessário, substitua por `python3` ou `py -3`. O script usa apenas a biblioteca padrão.
 
 ```sh
-git clone https://github.com/joaovperin/ai-skills.git
-cd ai-skills
+git clone https://github.com/joaovperin/ai-library.git
+cd ai-library
 python scripts/skills.py list
 ```
 

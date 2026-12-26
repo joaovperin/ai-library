@@ -72,7 +72,7 @@ def install(path, incoming, root):
         shutil.copytree(source, new, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         backup = None
         if target.exists():
-            folder = Path(tempfile.mkdtemp(prefix="ai-skills-backup-", dir=root.parent))
+            folder = Path(tempfile.mkdtemp(prefix="ai-library-backup-", dir=root.parent))
             backup = folder / source.name
             target.rename(backup)
             print(f"Backup em {backup}")
