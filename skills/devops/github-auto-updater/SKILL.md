@@ -1,7 +1,7 @@
 ---
 name: github-auto-updater
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 description: Implementar ou revisar um auto-updater via GitHub Releases com publicação na main, consulta manual e periódica, aviso de nova versão e instalação por escolha do usuário.
 ---
 
@@ -28,11 +28,19 @@ Identifique o repositório de distribuição, a branch, o sistema de build, a fo
 
 ## Verificação
 
+Inclua um teste de integração que execute o aplicativo empacotado em processo próprio, com o mesmo runtime e os mesmos arquivos entregues ao usuário. Use o caminho de consulta de produção para acessar a API HTTPS real, comparar a tag estável esperada e validar os metadados do artefato. O teste deve terminar com resultado verificável, sem modificar o perfil, abrir a interface, baixar instaladores ou reiniciar o aplicativo. Não herde credenciais de publicação. Simulações, consultas por outro cliente HTTP e chamadas por reflexão dentro de um shell podem ocultar falhas do executável.
+
+Antes de publicar, repita o teste com o arquivo do rascunho após verificar sua integridade. Se falhar, identifique a etapa e corrija a causa antes de publicar. Em um canal novo sem versão estável, teste a resposta de ausência de release e confira a primeira versão assim que estiver publicada. Depois da publicação, confira o arquivo distribuído e a descoberta da nova tag. Se o cliente anterior estiver impossibilitado de consultar atualizações, documente a substituição manual com backup e preservação do perfil.
+
+Distinga falhas de TLS, tempo limite, rede, limite de consultas e metadados inválidos. Mostre orientações úteis e mantenha dados privados fora dos diagnósticos. Teste também a rejeição de uma tag ou artefato inesperado.
+
 Verifique que iniciar, consultar, adiar ou ignorar um aviso jamais baixa o instalador, troca arquivos ou reinicia o processo. Teste também a instalação escolhida, cliques repetidos, falha de download e nova tentativa. Ao migrar de atualização silenciosa, informe que o cliente anterior ainda aplica a política antiga uma última vez.
 
 Teste versões iguais, anteriores, mais recentes, prerelease, ativos incorretos, hash divergente, falha de rede, atualização com alterações pendentes e recuperação. Use diretório descartável e perfis isolados para validar uma instalação real. Informe o que foi testado ao vivo e o que depende da próxima publicação. Documente onde consultar a versão, a frequência e o procedimento de recuperação.
 
 ## Detalhes para aplicativos portáteis no Windows
+
+Para .NET Framework, confira o framework de destino efetivo no processo do aplicativo. Com compilação direta pelo `csc.exe` e alvo 4.8, declare `[assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]` no assembly de entrada e verifique `AppDomain.CurrentDomain.SetupInformation.TargetFrameworkName` em teste. Em projetos que já geram o atributo, configure o alvo no projeto e evite duplicá-lo. Deixe o Windows escolher o protocolo TLS conforme a [orientação da Microsoft](https://learn.microsoft.com/dotnet/framework/network-programming/tls). Atribuir `SecurityProtocolType.SystemDefault` sem definir o alvo pode falhar em modo legado. Teste a distribuição portátil sem configurações auxiliares que não façam parte do pacote. Preserve a validação dos certificados.
 
 Antes de calcular o próximo patch, procure uma release para o mesmo SHA. Preserve a fila dos pushes e confira a ordem do histórico antes de marcar uma versão como mais recente. Não publique um commit antigo sobre a versão de um descendente.
 
