@@ -121,6 +121,8 @@ Explique as decisões, os limites e como verificar o resultado.
 
 Cada skill segue [SemVer](https://semver.org/lang/pt-BR/) de forma independente. Use `patch` para correções, `minor` para adições compatíveis e `major` para mudanças incompatíveis. Ao modificar uma skill, incremente a versão antes da publicação.
 
+Este repositório é a fonte oficial. Se você melhorou uma cópia instalada, traga a mudança para a pasta correspondente aqui, valide e, com autorização, faça push ou abra um pull request. Confira o CI e distribua a revisão aprovada a partir do Git.
+
 ```sh
 python scripts/skills.py bump github-auto-updater patch
 python scripts/skills.py check --base origin/main

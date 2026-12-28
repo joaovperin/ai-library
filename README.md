@@ -27,7 +27,7 @@ A **AI Library** reúne recursos que reutilizo ao trabalhar com assistentes de I
 
 | Recurso | Tipo | Tema | O que faz |
 | --- | --- | --- | --- |
-| [`github-auto-updater`](skills/devops/github-auto-updater/SKILL.md) | Skill | DevOps | Orienta a configuração de releases no GitHub e de atualizações automáticas com verificação de integridade e recuperação de falhas. |
+| [`github-auto-updater`](skills/devops/github-auto-updater/SKILL.md) | Skill | DevOps | Publicação de releases, verificação manual e periódica, aviso de versão nova e instalação por escolha do usuário. |
 
 <a id="instalacao"></a>
 ## 🚀 Como usar

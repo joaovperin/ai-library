@@ -1,4 +1,4 @@
 interface:
-  display_name: "Atualização automática via GitHub"
-  short_description: "Configure releases e atualizações automáticas de apps"
-  default_prompt: "Use $github-auto-updater para implementar releases na main e atualizações automáticas neste aplicativo."
+  display_name: "Atualizações via GitHub"
+  short_description: "Publique releases e avise antes de instalar atualizações"
+  default_prompt: "Use $github-auto-updater para publicar releases na main, verificar atualizações e instalar apenas quando o usuário escolher."
