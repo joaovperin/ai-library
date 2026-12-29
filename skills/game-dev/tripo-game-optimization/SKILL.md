@@ -2,7 +2,7 @@
 name: tripo-game-optimization
 description: Otimizar modelos do Tripo3D para jogos pelo MCP do Tripo Studio. Use para retopologia, redução de polígonos e preparo de GLBs, LOD, instâncias e texturas.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Otimização de modelos Tripo3D

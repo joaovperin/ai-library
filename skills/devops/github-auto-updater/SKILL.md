@@ -1,7 +1,7 @@
 ---
 name: github-auto-updater
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 description: Implementar ou revisar um auto-updater via GitHub Releases com workflow de release (push na main e disparo manual), consulta manual e periódica, aviso de nova versão e instalação por escolha do usuário.
 ---
 

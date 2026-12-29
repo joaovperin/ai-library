@@ -2,7 +2,7 @@
 name: electron-game-release
 description: Criar ou adaptar scripts de build, empacotamento, release e assinatura de jogos Electron no repositório atual. Use ao pedir scripts de release ou distribuição de um jogo desktop. Inspecione, esclareça dúvidas e aguarde confirmação antes de gerar arquivos.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Distribuição de jogos Electron

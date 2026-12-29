@@ -2,7 +2,7 @@
 name: glb-asset-pipeline
 description: Preparar e otimizar GLB e glTF em jogos, de qualquer DCC ou gerador. Use para retopologia, bake, LOD, instâncias, materiais PBR, texturas e validação de entrega.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Pipeline de modelos GLB e glTF

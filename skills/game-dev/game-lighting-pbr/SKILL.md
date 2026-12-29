@@ -2,7 +2,7 @@
 name: game-lighting-pbr
 description: Diagnosticar e otimizar iluminação, sombras, reflexos e materiais PBR em jogos 3D. Use para baking, variantes de shaders, custo de luzes e fidelidade visual em tempo real.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Iluminação, PBR e sombras

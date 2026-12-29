@@ -1,0 +1,4 @@
+interface:
+  display_name: "Atualizador da AI Library"
+  short_description: "Atualize todas as skills, um tema específico ou uma única skill da AI Library"
+  default_prompt: "Use $ai-library-updater para verificar novas versões e atualizar skills instaladas da AI Library."

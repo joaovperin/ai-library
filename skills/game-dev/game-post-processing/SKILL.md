@@ -2,7 +2,7 @@
 name: game-post-processing
 description: Otimizar pós-processamento, HDR, antialiasing e reconstrução temporal em jogos. Use para reduzir passes e tráfego de memória preservando nitidez, cor e estabilidade em movimento.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Pós-processamento e qualidade visual

@@ -3,7 +3,7 @@ name: game-render-performance
 allowed-tools: Read
 description: Diagnosticar e otimizar FPS, stutter, carregamento e memória de jogos web e nativos. Use para separar CPU, GPU, streaming e apresentação com testes reproduzíveis e inventário local.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Desempenho de jogos 3D
