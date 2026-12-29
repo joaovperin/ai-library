@@ -1,0 +1,54 @@
+{
+  "1": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "creature_anim_clip.mp4"
+    },
+    "_meta": {
+      "title": "Option B: Load Reference Video (Humanoid, Quadruped or Monster)"
+    }
+  },
+  "2": {
+    "class_type": "MCAPrepareRig",
+    "inputs": {
+      "fbx_file": "creature_optionB_unirig.fbx",
+      "name": "CreatureRig",
+      "front": "+z",
+      "fbx_path": "",
+      "blender_path": "blender"
+    },
+    "_meta": {
+      "title": "Option B: MoCapAnything V2 Prepare Rig (MIT, Arbitrary Skeleton, Runs Once per FBX)"
+    }
+  },
+  "3": {
+    "class_type": "MCAMocap",
+    "inputs": {
+      "target": [
+        "2",
+        0
+      ],
+      "video": [
+        "1",
+        0
+      ],
+      "filename_prefix": "MocapAnything/optionB_creature_anim",
+      "save_format": "GLB",
+      "use_sam": true,
+      "start_seconds": 0.0,
+      "max_seconds": 5.0,
+      "stabilize": "fix flips",
+      "foot_lock": false,
+      "in_place": true,
+      "mirror_limbs": "off",
+      "mirror_timing": "match original",
+      "keep_work_files": false,
+      "free_comfy_vram": true,
+      "images_fps": 24.0,
+      "video_path": ""
+    },
+    "_meta": {
+      "title": "Option B: MoCapAnything V2 Video-to-Motion -> Animated GLB (0 Credits)"
+    }
+  }
+}

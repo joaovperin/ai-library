@@ -1,0 +1,42 @@
+{
+  "1": {
+    "class_type": "UniRigLoadMesh",
+    "inputs": {
+      "source_folder": "input",
+      "file_path": "character_game_ready.glb"
+    },
+    "_meta": {
+      "title": "Option A: Load Local Game-Ready Humanoid (GLB)"
+    }
+  },
+  "2": {
+    "class_type": "MIALoadModel",
+    "inputs": {
+      "precision": "fp32",
+      "attn_backend": "auto"
+    },
+    "_meta": {
+      "title": "Option A: Load Make-It-Animatable (MIT, 100% Local)"
+    }
+  },
+  "3": {
+    "class_type": "MIAAutoRig",
+    "inputs": {
+      "trimesh": [
+        "1",
+        0
+      ],
+      "model": [
+        "2",
+        0
+      ],
+      "fbx_name": "character_optionA_mixamo",
+      "no_fingers": false,
+      "use_normal": true,
+      "reset_to_rest": true
+    },
+    "_meta": {
+      "title": "Option A: MIA Auto-Rig Humanoid -> Mixamo Skeleton (0 Credits)"
+    }
+  }
+}

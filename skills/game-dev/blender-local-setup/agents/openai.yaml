@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender local e MCP"
+  short_description: "Configure Blender, MCP local e atalho no Windows"
+  default_prompt: "Use $blender-local-setup para conferir e configurar o Blender local e testar a conexão MCP."
