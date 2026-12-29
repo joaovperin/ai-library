@@ -1,7 +1,7 @@
 ---
 name: github-auto-updater
 metadata:
-  version: "1.2.2"
+  version: "1.2.3"
 description: Implementar ou revisar um auto-updater via GitHub Releases com workflow de release (push na main e disparo manual), consulta manual e periódica, aviso de nova versão e instalação por escolha do usuário.
 ---
 
@@ -49,4 +49,4 @@ Uma implementação possível usa o binário validado como auxiliar temporário.
 
 ## Manutenção da skill
 
-Mantenha a origem desta skill em [joaovperin/ai-library](https://github.com/joaovperin/ai-library/tree/main/skills/devops/github-auto-updater). Ao melhorar a skill, aplique a mudança no repositório, incremente a versão e valide conforme o AGENTS.md da biblioteca. Com autorização, faça push ou abra um pull request. Atualize cópias instaladas a partir da versão revisada no Git. Esta rotina é independente da publicação do aplicativo.
+Mantenha a origem desta skill em [joaovperin/ai-library](https://github.com/joaovperin/ai-library/tree/main/skills/devops/github-auto-updater). Ao melhorar a skill, crie uma branch de trabalho, incremente a versão e valide conforme o AGENTS.md da biblioteca. Nunca faça commit ou push diretamente na `main` da biblioteca. Com autorização, envie a branch e abra uma PR para `main` com o motivo, as mudanças e os testes. Atualize cópias instaladas após o merge da PR. Esta rotina é independente da publicação do aplicativo.

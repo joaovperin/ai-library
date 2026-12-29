@@ -151,6 +151,8 @@ python scripts/skills.py update antigravity --all --installed-only
 <a id="criar"></a>
 ## 🛠️ Adicionar recursos, versionamento e changelog
 
+**Toda contribuição exige uma branch de trabalho e uma pull request para `main`.** Nunca faça commit ou push diretamente na `main`. Mesmo que você faça o próprio merge, registre na PR o motivo, as mudanças e como verificá-las. Siga o [fluxo de contribuição](AGENTS.md#branch-e-pull-request-obrigatórios).
+
 Organize os arquivos por **categoria → tema → nome**.
 
 | Categoria | Caminho | O que documentar |

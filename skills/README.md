@@ -205,6 +205,6 @@ python scripts/skills.py bump github-auto-updater patch --note "Resumo curto da 
 python scripts/skills.py check --base origin/main
 ```
 
-Este repositório é a fonte oficial. Se você melhorou uma cópia instalada, traga a mudança para a pasta correspondente aqui, valide e, com autorização, faça push ou abra um pull request. Confira o CI e distribua a revisão aprovada a partir do Git.
+Este repositório é a fonte oficial. Se você melhorou uma cópia instalada, crie uma branch de trabalho, traga a mudança para a pasta correspondente e valide. Com autorização, envie a branch e abra uma PR para `main`, explicando a motivação, a alteração e os testes. Nunca faça commit ou push diretamente na `main`. Confira a CI e distribua a revisão após o merge da PR.
 
 O [GitHub Actions](../.github/workflows/skills.yml) verifica o catálogo, a presença e validade do `CHANGELOG.md` e acusa mudanças em arquivos de uma skill sem incremento de versão nos pushes e pull requests da `main`. Mudanças apenas na documentação geral não exigem alterar versões. Veja também as [orientações de manutenção](../AGENTS.md).

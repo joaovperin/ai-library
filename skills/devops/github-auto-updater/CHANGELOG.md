@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.3
+- Exige branch de trabalho e PR ao contribuir com a AI Library, inclusive quando o autor fizer o merge.
+
 ## 1.2.2
 - Adiciona arquivo de histórico de versões (CHANGELOG.md).
 
