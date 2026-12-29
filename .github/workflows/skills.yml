@@ -25,3 +25,5 @@ jobs:
           else
             python3 scripts/skills.py check --base "$BASE"
           fi
+      - name: Testar as ferramentas de auditoria
+        run: python3 -B -m unittest discover -s tests -v

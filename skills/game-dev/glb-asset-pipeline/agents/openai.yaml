@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pipeline de modelos GLB e glTF"
+  short_description: "Otimize modelos, materiais, texturas e níveis de detalhe"
+  default_prompt: "Use $glb-asset-pipeline para avaliar os modelos, testar derivados e preservar os originais."

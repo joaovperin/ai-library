@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pós-processamento e qualidade visual"
+  short_description: "Compare HDR, antialiasing e efeitos por passagem"
+  default_prompt: "Use $game-post-processing para medir o pós-processamento e validar a imagem em movimento."

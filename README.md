@@ -33,6 +33,15 @@ A **AI Library** reúne recursos que reutilizo ao trabalhar com assistentes de I
 
 | Recurso | O que faz |
 | --- | --- |
+| [`game-render-performance`](skills/game-dev/game-render-performance/SKILL.md) | Localiza gargalos de CPU, GPU e memória, analisa tempos de quadro e inventaria cenas glTF. |
+| [`game-lighting-pbr`](skills/game-dev/game-lighting-pbr/SKILL.md) | Compara materiais, iluminação, sombras e alternativas de baking com referências visuais fixas. |
+| [`game-post-processing`](skills/game-dev/game-post-processing/SKILL.md) | Mede o custo dos efeitos, avalia HDR e verifica artefatos temporais em movimento. |
+| [`game-audio-performance`](skills/game-dev/game-audio-performance/SKILL.md) | Investiga latência, cortes, decodificação, streaming e custo de espacialização. |
+| [`comfyui-local`](skills/game-dev/comfyui-local/SKILL.md) | Inspeciona o servidor local e adapta fluxos de geração de imagens e modelos 3D. |
+| [`tripo-game-models`](skills/game-dev/tripo-game-models/SKILL.md) | Prepara modelos para jogos usando o servidor MCP do Tripo configurado pelo usuário. |
+| [`tripo-game-optimization`](skills/game-dev/tripo-game-optimization/SKILL.md) | Avalia retopologia, texturas e exportações do Tripo por custo na cena e fidelidade. |
+| [`glb-asset-pipeline`](skills/game-dev/glb-asset-pipeline/SKILL.md) | Audita geometria, LODs, materiais e texturas e valida a importação na engine. |
+| [`game-release`](skills/game-dev/game-release/SKILL.md) | Revisa e executa um fluxo de distribuição existente com testes dos artefatos finais. |
 | [`electron-game-release`](skills/game-dev/electron-game-release/SKILL.md) | Inspeciona o projeto atual, confirma os dados e gera scripts de build, empacotamento, assinatura e release para jogos Electron. |
 
 Para usar depois de instalar a skill, abra o repositório do jogo e peça “Use $electron-game-release para preparar os scripts de distribuição deste projeto”. Veja [como funciona a confirmação](skills/README.md#game-dev).

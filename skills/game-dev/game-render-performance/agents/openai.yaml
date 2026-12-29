@@ -1,0 +1,4 @@
+interface:
+  display_name: "Desempenho de jogos"
+  short_description: "Isole gargalos e valide ganhos em CPU, GPU e memória"
+  default_prompt: "Use $game-render-performance para identificar o gargalo deste jogo e comparar a mesma rota antes e depois."
