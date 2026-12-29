@@ -1,6 +1,6 @@
 # Optimizer para jogos
 
-O [perfil optimizer](optimizer.toml) é autocontido. Inclui roteiro de diagnóstico, critérios de fidelidade, histórico de experimentos e 22 casos do primeiro laboratório. Adapte o percurso à plataforma. Os valores medidos descrevem uma cena específica.
+O [perfil optimizer](optimizer.toml) é autocontido. Inclui roteiro de diagnóstico, critérios de fidelidade, histórico de experimentos e 25 casos do primeiro laboratório. Adapte o percurso à plataforma. Os valores medidos descrevem uma cena específica.
 
 ## Usar em um projeto
 
@@ -24,8 +24,9 @@ O [modelo de ficha](ficha.md) explicita as seis seções. Um caso rejeitado evit
 | 13–16 | Iluminação, materiais e efeitos | Invalidação, BRDF, custo por passe e precisão |
 | 17–18 | Meta enganosa ou degradação visual | Distribuição temporal, movimento, comparação de pixels e Hz |
 | 19–22 | Build, distribuição e integração de ativos | Grafo de dependências, árvore de arquivos, manifesto e grafo da cena |
+| 23–25 | Passe principal acima do orçamento | Alvo HDR, isolamento de luzes, meia direção e alternativas rejeitadas |
 
-As evidências de origem são as rodadas de desempenho, o registro de engenharia, a análise de build e o histórico de áudio e importação da revisão f869731. Os nomes de comandos abaixo pertencem ao laboratório de referência. Leia o manifesto e encontre os equivalentes no projeto corrente.
+As evidências de origem são as rodadas de desempenho, o registro de engenharia, a análise de build e o histórico de áudio e importação até a revisão f869731 e a comparação controlada da quinta rodada com essa referência. Os nomes de comandos abaixo pertencem ao laboratório de referência. Leia o manifesto e encontre os equivalentes no projeto corrente.
 
 ```bash
 npm run bench -- 1080 --vendor=amd --motion --gpu-time

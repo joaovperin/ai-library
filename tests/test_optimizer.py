@@ -15,7 +15,8 @@ class OptimizerTests(unittest.TestCase):
         self.assertTrue(self.agent["description"])
         prompt = self.agent["developer_instructions"]
         ids = re.findall(r"^(\d+) · ", prompt, re.MULTILINE)
-        self.assertGreaterEqual(len(ids), 22)
+        self.assertGreaterEqual(len(ids), 25)
+        self.assertIn(f"{len(ids)} casos", (ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertEqual(list(map(int, ids)), list(range(1, len(ids) + 1)))
 
     def test_history_contract(self):
