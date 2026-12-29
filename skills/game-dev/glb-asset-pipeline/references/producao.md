@@ -15,6 +15,12 @@ Parta do nível de referência, experimente dois níveis mais leves e observe a 
 
 Gere os índices de cada variante após sua reordenação final. Valide assinatura do arquivo fonte, faixa dos índices, tipo aceito pelo backend, correspondência de primitivas e contagem de atributos. Um pacote derivado de outra plataforma pode apontar para vértices diferentes. Um fallback conservador mantém a malha próxima.
 
+## Cache de vértices
+
+Antes de reduzir mais a malha, compare a ordem original dos triângulos opacos com uma ordem que agrupe faces vizinhas após a simplificação de cada LOD. Verifique primeiro se o importador já faz isso. Preserve os limites de cada primitiva. Evite alterar a ordem de transparências e de superfícies coplanares cuja sobreposição seja intencional.
+
+Se vários níveis compartilham atributos, reverta a renumeração de vértices do otimizador nos índices ou remapeie todos os fluxos em conjunto. Compare os trios orientados com multiplicidade, inclusive índices esparsos e costuras. Verifique a largura dos índices. Repita o percurso em ordem A/B/B/A com câmera fixa e em movimento. Registre tempo de GPU, tamanho final e diferenças por pixel. Descarte a mudança se provocar cintilação ou regressão de custo no alvo.
+
 ## Materiais e memória
 
 Confirme se um objeto realmente é fechado e opaco. Arestas pareadas e volume orientado positivo do conjunto não garantem orientação de cada componente. Verifique normais, interiores e transformações com determinante negativo antes de ativar descarte de costas. Teste superfícies finas de ambos os lados.
