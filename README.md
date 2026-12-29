@@ -40,7 +40,10 @@ O agente [**Optimizer**](agents/game-dev/optimizer/README.md) investiga problema
 | [`game-lighting-pbr`](skills/game-dev/game-lighting-pbr/SKILL.md) | Compara materiais, iluminação, sombras e alternativas de baking com referências visuais fixas. |
 | [`game-post-processing`](skills/game-dev/game-post-processing/SKILL.md) | Mede o custo dos efeitos, avalia HDR e verifica artefatos temporais em movimento. |
 | [`game-audio-performance`](skills/game-dev/game-audio-performance/SKILL.md) | Investiga latência, cortes, decodificação, streaming e custo de espacialização. |
-| [`comfyui-local`](skills/game-dev/comfyui-local/SKILL.md) | Inspeciona o servidor local e adapta fluxos de geração de imagens e modelos 3D. |
+| [`blender-local-setup`](skills/game-dev/blender-local-setup/SKILL.md) | Instala e configura Blender e MCP local no Windows, cria o atalho e valida o acesso à cena. |
+| [`blender-fine-tuning`](skills/game-dev/blender-fine-tuning/SKILL.md) | Ajusta modelos existentes no Blender e valida pesos, capa, empunhadura e rotação durante a locomoção no jogo. |
+| [`comfyui-local`](skills/game-dev/comfyui-local/SKILL.md) | Opera ComfyUI por HTTP local e valida workflows de imagem, vídeo, rig e animação. |
+| [`character-animation-generation`](skills/game-dev/character-animation-generation/SKILL.md) | Coordena o rig e as animações de personagens, com Blender para ajustes e Tripo opcional. |
 | [`tripo-game-models`](skills/game-dev/tripo-game-models/SKILL.md) | Prepara modelos para jogos usando o servidor MCP do Tripo configurado pelo usuário. |
 | [`tripo-game-optimization`](skills/game-dev/tripo-game-optimization/SKILL.md) | Avalia retopologia, texturas e exportações do Tripo por custo na cena e fidelidade. |
 | [`glb-asset-pipeline`](skills/game-dev/glb-asset-pipeline/SKILL.md) | Audita geometria, LODs, materiais e texturas e valida a importação na engine. |

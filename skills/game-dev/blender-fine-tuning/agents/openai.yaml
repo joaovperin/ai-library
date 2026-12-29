@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ajustes finos no Blender"
+  short_description: "Revise rigs, poses e animações no Blender e no jogo"
+  default_prompt: "Use $blender-fine-tuning para diagnosticar o modelo existente, ajustar uma cópia e comparar a animação no Blender e no jogo."

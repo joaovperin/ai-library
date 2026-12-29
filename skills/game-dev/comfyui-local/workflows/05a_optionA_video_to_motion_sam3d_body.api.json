@@ -1,0 +1,101 @@
+{
+  "1": {
+    "class_type": "LoadVideo",
+    "inputs": {
+      "file": "anim_clip.mp4"
+    },
+    "_meta": {
+      "title": "Option A: Load Animation Reference Video (100% Local)"
+    }
+  },
+  "2": {
+    "class_type": "GetVideoComponents",
+    "inputs": {
+      "video": [
+        "1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Extract Video Frames & FPS"
+    }
+  },
+  "3": {
+    "class_type": "SAM3DBody_Loader",
+    "inputs": {
+      "model_file": "sam_3d_body_dinov3_bf16.safetensors"
+    },
+    "_meta": {
+      "title": "Option A: Load Native SAM 3D Body (Meta SAM License, Humanoid Only)"
+    }
+  },
+  "4": {
+    "class_type": "SAM3DBody_Predict",
+    "inputs": {
+      "sam3d_body_model": [
+        "3",
+        0
+      ],
+      "image": [
+        "2",
+        0
+      ],
+      "run_hand_refinement": true,
+      "fov": 0.0,
+      "batch_size": 32
+    },
+    "_meta": {
+      "title": "Option A: SAM 3D Body Video-to-3D-Motion (~14s/clip, 0 Credits)"
+    }
+  },
+  "5": {
+    "class_type": "SAM3DBody_Smooth",
+    "inputs": {
+      "mhr_pose_data": [
+        "4",
+        0
+      ],
+      "strength": 0.85,
+      "method": "savgol",
+      "window": 7,
+      "rotation_threshold_degrees": 30.0
+    },
+    "_meta": {
+      "title": "Temporal Motion Smoothing (Savitzky-Golay)"
+    }
+  },
+  "6": {
+    "class_type": "BuildPoseFile",
+    "inputs": {
+      "pose_data": [
+        "5",
+        0
+      ],
+      "format": "bvh",
+      "format.units": "cm",
+      "fps": 24.0,
+      "camera_translation": "off",
+      "track_index": 0,
+      "sam3d_body_model": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Export In-Place BVH Mocap Clip (Retarget with scripts/retarget_bvh_to_glb_blender.py)"
+    }
+  },
+  "7": {
+    "class_type": "SaveGLB",
+    "inputs": {
+      "mesh": [
+        "6",
+        0
+      ],
+      "filename_prefix": "3d/optionA_sam3d_anim_clip"
+    },
+    "_meta": {
+      "title": "Save BVH Animation File"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Geração de personagem com animação (AAA)"
+  short_description: "Anime personagens com ComfyUI local, Blender e Tripo opcional"
+  default_prompt: "Use $character-animation-generation para gerar um personagem 3D com catálogo completo de animações AAA a partir da descrição informada."
