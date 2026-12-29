@@ -1,8 +1,8 @@
 ---
 name: github-auto-updater
 metadata:
-  version: "1.1.1"
-description: Implementar ou revisar um auto-updater via GitHub Releases com publicação na main, consulta manual e periódica, aviso de nova versão e instalação por escolha do usuário.
+  version: "1.2.0"
+description: Implementar ou revisar um auto-updater via GitHub Releases com workflow de release (push na main e disparo manual), consulta manual e periódica, aviso de nova versão e instalação por escolha do usuário.
 ---
 
 # Atualizações via GitHub Releases
@@ -12,7 +12,8 @@ Identifique o repositório de distribuição, a branch, o sistema de build, a fo
 ## Publicação
 
 - Registre no AGENTS.md do projeto que cada push na main exige versão superior, testes e release do mesmo commit. Use SemVer na interface, no pacote e na tag vX.Y.Z. Detecte tags em uso. Não recicle uma versão publicada.
-- Automatize a publicação no push da main. Vincule a tag ao SHA do evento. Use permissões mínimas, serialize execuções concorrentes e torne reexecuções idempotentes. Evite commits em loop. Se a versão já foi lançada, incremente patch no build ou use a convenção do repositório.
+- Automatize a publicação no push da main e inclua disparo manual (`workflow_dispatch`, com opções de `draft` e `prerelease`). Vincule a tag ao SHA do evento. Use permissões mínimas (`contents: write`), serialize execuções concorrentes (`cancel-in-progress: false`) e torne reexecuções idempotentes. Evite commits em loop. Se a versão já foi lançada, incremente patch no build ou use a convenção do repositório.
+- Ao criar ou revisar `.github/workflows/release.yml`, use como base o template em [`references/release-workflow.yml`](references/release-workflow.yml) e adapte runner, leitura da versão, comandos de teste/build, assinatura via secrets (exigindo falha imediata quando o atualizador valida assinatura) e nome previsível do artefato.
 - Teste antes de publicar. Monte a release em rascunho, envie um artefato previsível por plataforma, valide os arquivos e publique só depois. Preserve os mecanismos de assinatura do projeto. Nunca inclua tokens privados no cliente.
 - Configurar o fluxo e executá-lo no remoto são operações distintas. Faça push ou publique apenas com autorização. Quando publicado, acompanhe o job, confira tag, commit, versão interna e digest do arquivo baixado. Em caso de falha, corrija a causa antes de repetir e não substitua assets de uma versão estável.
 

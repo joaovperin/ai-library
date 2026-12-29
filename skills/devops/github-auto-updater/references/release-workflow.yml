@@ -1,0 +1,247 @@
+# Template de workflow de release para projetos com auto-updater via GitHub Releases.
+# Adapte: runner (`runs-on`), leitura da versão, comandos de teste/build, etapa de assinatura
+# e nome/rótulo do artefato antes de copiar para `.github/workflows/release.yml`.
+
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: "Manter a release em rascunho para revisão antes de publicar"
+        type: boolean
+        required: false
+        default: false
+      prerelease:
+        description: "Marcar como pré-lançamento (ignorado pelo auto-updater estável)"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Test, build, verify and publish release
+    # Ajuste o runner para a plataforma de destino (ex.: windows-latest, ubuntu-latest, macos-latest).
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Resolve version and check idempotency
+        id: meta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+
+          # Adapte a leitura da versão para a fonte de verdade do projeto (Cargo.toml, package.json, .csproj etc.).
+          $manifest = Get-Content -Raw -LiteralPath 'Cargo.toml'
+          if ($manifest -notmatch '(?ms)^\[package\].*?^version\s*=\s*"(\d+\.\d+\.\d+)"') {
+            throw 'Não foi possível ler uma versão SemVer (X.Y.Z) no manifesto do projeto.'
+          }
+          $version = $Matches[1]
+          $tag = "v$version"
+          $sha = $env:GITHUB_SHA
+
+          $releases = (gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=50") | ConvertFrom-Json
+
+          # 1. Idempotência: se já existe release publicada para este SHA, encerra sem duplicar.
+          foreach ($rel in $releases) {
+            if ($rel.draft) { continue }
+            $relCommit = (git rev-parse -q --verify "$($rel.tag_name)^{commit}" 2>$null)
+            if ($relCommit -eq $sha) {
+              Write-Host "Release $($rel.tag_name) já publicada para o commit $sha."
+              "skip=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+              "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+              "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+              exit 0
+            }
+          }
+
+          # 2. Proteção de histórico: impede publicar um commit ancestral sobre uma release mais recente.
+          $latestStable = $releases | Where-Object { -not $_.draft -and -not $_.prerelease } | Select-Object -First 1
+          if ($latestStable) {
+            $latestCommit = (git rev-parse -q --verify "$($latestStable.tag_name)^{commit}" 2>$null)
+            if ($latestCommit -and $latestCommit -ne $sha) {
+              git merge-base --is-ancestor $sha $latestCommit
+              if ($LASTEXITCODE -eq 0) {
+                throw "O commit $sha é ancestral da release estável $($latestStable.tag_name) ($latestCommit)."
+              }
+            }
+          }
+
+          # 3. Proteção de tag: nunca recicla uma versão já publicada em outro commit.
+          $existingTagCommit = (git rev-parse -q --verify "refs/tags/$tag^{commit}" 2>$null)
+          if ($existingTagCommit -and $existingTagCommit -ne $sha) {
+            throw "A tag $tag já existe no commit $existingTagCommit. Incremente a versão antes de publicar."
+          }
+
+          $publishedSameTag = $releases | Where-Object { -not $_.draft -and $_.tag_name -eq $tag } | Select-Object -First 1
+          if ($publishedSameTag) {
+            throw "A release $tag já está publicada. Incremente a versão em vez de substituir assets estáveis."
+          }
+
+          $staleDraft = $releases | Where-Object { $_.draft -and $_.tag_name -eq $tag } | Select-Object -First 1
+          $staleDraftId = if ($staleDraft) { "$($staleDraft.id)" } else { "" }
+
+          "skip=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "stale_draft_id=$staleDraftId" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Run tests
+        if: steps.meta.outputs.skip != 'true'
+        run: |
+          # Substitua pelo comando de testes do projeto.
+          cargo test --release --locked
+
+      - name: Build release artifact
+        if: steps.meta.outputs.skip != 'true'
+        run: |
+          # Substitua pelo comando de build de produção do projeto.
+          cargo build --release --locked
+
+      - name: Sign and verify artifact
+        id: artifact
+        if: steps.meta.outputs.skip != 'true'
+        env:
+          SIGNING_CERT_PFX_BASE64: ${{ secrets.SIGNING_CERT_PFX_BASE64 }}
+          SIGNING_CERT_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
+          EXPECTED_VERSION: ${{ steps.meta.outputs.version }}
+          ARTIFACT_NAME: app.exe
+        run: |
+          $ErrorActionPreference = 'Stop'
+
+          # Copie o binário compilado para o nome previsível esperado pelo auto-updater.
+          Copy-Item -LiteralPath 'target\release\app.exe' -Destination $env:ARTIFACT_NAME -Force
+
+          # Se o auto-updater valida assinatura Authenticode, falhe cedo quando os secrets estiverem ausentes,
+          # importe o PFX temporariamente, confira o certificado esperado, assine com timestamp RFC 3161
+          # e remova a chave privada do runner em um bloco finally.
+          if (-not [string]::IsNullOrWhiteSpace($env:SIGNING_CERT_PFX_BASE64)) {
+            if ([string]::IsNullOrWhiteSpace($env:SIGNING_CERT_PASSWORD)) {
+              throw 'Secret SIGNING_CERT_PASSWORD ausente.'
+            }
+            $pfxPath = Join-Path $env:RUNNER_TEMP 'signing.pfx'
+            $cerPath = Join-Path $env:RUNNER_TEMP 'signing.cer'
+            $thumbprint = $null
+            try {
+              [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:SIGNING_CERT_PFX_BASE64.Trim()))
+              $secPwd = ConvertTo-SecureString -String $env:SIGNING_CERT_PASSWORD -AsPlainText -Force
+              $cert = Import-PfxCertificate -FilePath $pfxPath -CertStoreLocation 'Cert:\CurrentUser\My' -Password $secPwd |
+                Where-Object { $_.HasPrivateKey } | Select-Object -First 1
+              if (-not $cert) { throw 'Certificado com chave privada não encontrado no PFX.' }
+              $thumbprint = $cert.Thumbprint
+
+              Export-Certificate -Cert $cert -FilePath $cerPath -Force | Out-Null
+              Import-Certificate -FilePath $cerPath -CertStoreLocation 'Cert:\CurrentUser\Root' | Out-Null
+              Import-Certificate -FilePath $cerPath -CertStoreLocation 'Cert:\CurrentUser\TrustedPublisher' | Out-Null
+
+              $sig = Set-AuthenticodeSignature -FilePath $env:ARTIFACT_NAME -Certificate $cert -HashAlgorithm SHA256 -TimestampServer 'http://timestamp.digicert.com'
+              if ($sig.Status -ne 'Valid') {
+                throw "Falha na assinatura Authenticode: $($sig.Status)"
+              }
+            } finally {
+              Remove-Item -LiteralPath $pfxPath -Force -ErrorAction SilentlyContinue
+              Remove-Item -LiteralPath $cerPath -Force -ErrorAction SilentlyContinue
+              if ($thumbprint) {
+                Remove-Item -Path "Cert:\CurrentUser\My\$thumbprint" -Force -ErrorAction SilentlyContinue
+              }
+            }
+          }
+
+          $item = Get-Item -LiteralPath $env:ARTIFACT_NAME
+          if ($item.VersionInfo.ProductVersion -and ($item.VersionInfo.ProductVersion -ne $env:EXPECTED_VERSION)) {
+            throw "Versão interna ($($item.VersionInfo.ProductVersion)) diverge da tag ($env:EXPECTED_VERSION)."
+          }
+
+          $hash = (Get-FileHash -LiteralPath $env:ARTIFACT_NAME -Algorithm SHA256).Hash.ToLowerInvariant()
+          "name=$($env:ARTIFACT_NAME)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "sha256=$hash" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "size=$($item.Length)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Create draft release, validate asset and publish
+        if: steps.meta.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          STALE_DRAFT_ID: ${{ steps.meta.outputs.stale_draft_id }}
+          ASSET_NAME: ${{ steps.artifact.outputs.name }}
+          ASSET_SHA256: ${{ steps.artifact.outputs.sha256 }}
+          ASSET_SIZE: ${{ steps.artifact.outputs.size }}
+          KEEP_DRAFT: ${{ github.event_name == 'workflow_dispatch' && inputs.draft || false }}
+          IS_PRERELEASE: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease || false }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+
+          if (-not [string]::IsNullOrWhiteSpace($env:STALE_DRAFT_ID)) {
+            gh api -X DELETE "repos/$env:GITHUB_REPOSITORY/releases/$env:STALE_DRAFT_ID"
+          }
+
+          $createArgs = @(
+            'release', 'create', $env:TAG,
+            $env:ASSET_NAME,
+            '--draft',
+            '--target', $env:GITHUB_SHA,
+            '--title', "Release $env:VERSION",
+            '--generate-notes'
+          )
+          if ($env:IS_PRERELEASE -eq 'true') {
+            $createArgs += '--prerelease'
+          }
+
+          & gh @createArgs
+          if ($LASTEXITCODE -ne 0) {
+            throw "Falha ao criar rascunho da release $env:TAG."
+          }
+
+          $releases = (gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=20") | ConvertFrom-Json
+          $draft = $releases | Where-Object { $_.draft -and $_.tag_name -eq $env:TAG } | Select-Object -First 1
+          if (-not $draft) {
+            throw "Rascunho $env:TAG não encontrado na API do GitHub."
+          }
+
+          $asset = $draft.assets | Where-Object { $_.name -eq $env:ASSET_NAME } | Select-Object -First 1
+          if (-not $asset -or $asset.state -ne 'uploaded' -or [int64]$asset.size -ne [int64]$env:ASSET_SIZE) {
+            throw 'Validação de metadados do asset no rascunho falhou.'
+          }
+          $expectedDigest = "sha256:$env:ASSET_SHA256"
+          if (-not $asset.digest -or ($asset.digest.ToLowerInvariant() -ne $expectedDigest)) {
+            throw "Digest do asset no GitHub ($($asset.digest)) diverge do local ($expectedDigest)."
+          }
+
+          if ($env:KEEP_DRAFT -eq 'true') {
+            Write-Host "Release $env:TAG mantida em rascunho: $($draft.html_url)"
+            exit 0
+          }
+
+          $makeLatest = if ($env:IS_PRERELEASE -eq 'true') { 'false' } else { 'true' }
+          $published = (gh api -X PATCH "repos/$env:GITHUB_REPOSITORY/releases/$($draft.id)" `
+            -F draft=false `
+            -f "make_latest=$makeLatest") | ConvertFrom-Json
+
+          $pubAsset = $published.assets | Where-Object { $_.name -eq $env:ASSET_NAME } | Select-Object -First 1
+          $expectedUrl = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:TAG/$env:ASSET_NAME"
+          if ($published.draft -or $published.tag_name -ne $env:TAG -or -not $pubAsset -or $pubAsset.browser_download_url -ne $expectedUrl) {
+            throw "Validação pós-publicação falhou para $env:TAG."
+          }
+
+          Write-Host "Release $env:TAG publicada: $($published.html_url)"
