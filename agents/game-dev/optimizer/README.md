@@ -1,6 +1,6 @@
 # Optimizer para jogos
 
-O [perfil optimizer](optimizer.toml) é autocontido. Inclui roteiro de diagnóstico, critérios de fidelidade, histórico de experimentos e 28 casos do primeiro laboratório. Adapte o percurso à plataforma. Os valores medidos descrevem uma cena específica.
+O [perfil optimizer](optimizer.toml) é autocontido. Inclui roteiro de diagnóstico, critérios de fidelidade, histórico de experimentos e 29 casos do primeiro laboratório. Adapte o percurso à plataforma. Os valores medidos descrevem uma cena específica.
 
 ## Usar em um projeto
 
@@ -26,6 +26,7 @@ O [modelo de ficha](ficha.md) explicita as seis seções. Um caso rejeitado evit
 | 19–22 | Build, distribuição e integração de ativos | Grafo de dependências, árvore de arquivos, manifesto e grafo da cena |
 | 23–25 | Passe principal acima do orçamento | Alvo HDR, isolamento de luzes, meia direção e alternativas rejeitadas |
 | 26–28 | Custo de opacos e pós-processamento | Profundidade seletiva, reutilização de alvos e descarte conservador no FXAA |
+| 29 | Iluminação por família de materiais | Isolar grupos sem alterar a geometria e distinguir o custo do pós |
 
 As evidências de origem são as rodadas de desempenho, o registro de engenharia, a análise de build e o histórico de áudio e importação até a sexta rodada, incluindo as comparações controladas com f869731 e dd1647a. Os nomes de comandos abaixo pertencem ao laboratório de referência. Leia o manifesto e encontre os equivalentes no projeto corrente.
 
