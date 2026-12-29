@@ -20,7 +20,7 @@ A **AI Library** reúne recursos que reutilizo ao trabalhar com assistentes de I
 | Categoria | Para que serve | Disponibilidade |
 | --- | --- | --- |
 | [Skills](skills/README.md) | Ensinar um procedimento ao assistente, como publicar uma nova versão de um app ou atualizar a própria biblioteca. | Disponível |
-| [Agentes](agents/game-dev/optimizer/README.md) | Definir um papel, as ferramentas permitidas e o resultado esperado para uma tarefa. | Disponível |
+| [Agentes](#agentes-game-dev) | Definir um papel, as ferramentas permitidas e o resultado esperado para uma tarefa. | Disponível |
 | Servidores MCP | Conectar assistentes a ferramentas e fontes de dados pelo Model Context Protocol. | Planejado |
 
 ### ⚙️ DevOps e manutenção
@@ -32,7 +32,15 @@ A **AI Library** reúne recursos que reutilizo ao trabalhar com assistentes de I
 
 ### 🎮 Game Dev
 
-O agente [**Optimizer**](agents/game-dev/optimizer/README.md) investiga problemas de desempenho, executa comparações e mantém um histórico local por jogo. O [perfil para Codex](agents/game-dev/optimizer/optimizer.toml) inclui casos de diagnóstico, soluções e tentativas descartadas.
+<a id="agentes-game-dev"></a>
+#### Agentes
+
+| Agente | Perfil para Codex | Especialidade |
+| --- | --- | --- |
+| [DevOps Tester](agents/game-dev/devops-tester/README.md) | [devops-tester.toml](agents/game-dev/devops-tester/devops-tester.toml) | Diagnóstico de testes em jogos, timeouts, Docker e GitHub Actions. Registra experimentos por projeto e compara tempos por ambiente. |
+| [Optimizer](agents/game-dev/optimizer/README.md) | [optimizer.toml](agents/game-dev/optimizer/optimizer.toml) | Desempenho do jogo, comparações de CPU e GPU, fidelidade visual e histórico local de experimentos. |
+
+#### Skills
 
 | Recurso | O que faz |
 | --- | --- |
