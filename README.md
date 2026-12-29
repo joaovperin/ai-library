@@ -20,7 +20,7 @@ A **AI Library** reúne recursos que reutilizo ao trabalhar com assistentes de I
 | Categoria | Para que serve | Disponibilidade |
 | --- | --- | --- |
 | [Skills](skills/README.md) | Ensinar um procedimento ao assistente, como publicar uma nova versão de um app. | Disponível |
-| Agentes | Definir um papel, as ferramentas permitidas e o resultado esperado para uma tarefa. | Planejado |
+| [Agentes](agents/game-dev/optimizer/README.md) | Definir um papel, as ferramentas permitidas e o resultado esperado para uma tarefa. | Disponível |
 | Servidores MCP | Conectar assistentes a ferramentas e fontes de dados pelo Model Context Protocol. | Planejado |
 
 ### Disponível para instalar
@@ -28,6 +28,25 @@ A **AI Library** reúne recursos que reutilizo ao trabalhar com assistentes de I
 | Recurso | Tipo | Tema | O que faz |
 | --- | --- | --- | --- |
 | [`github-auto-updater`](skills/devops/github-auto-updater/SKILL.md) | Skill | DevOps | Publicação de releases, verificação manual e periódica, aviso de versão nova e instalação por escolha do usuário. |
+
+### 🎮 Game Dev
+
+O agente [**Optimizer**](agents/game-dev/optimizer/README.md) investiga problemas de desempenho, executa comparações e mantém um histórico local por jogo. O [perfil para Codex](agents/game-dev/optimizer/optimizer.toml) inclui casos de diagnóstico, soluções e tentativas descartadas.
+
+| Recurso | O que faz |
+| --- | --- |
+| [`game-render-performance`](skills/game-dev/game-render-performance/SKILL.md) | Localiza gargalos de CPU, GPU e memória, analisa tempos de quadro e inventaria cenas glTF. |
+| [`game-lighting-pbr`](skills/game-dev/game-lighting-pbr/SKILL.md) | Compara materiais, iluminação, sombras e alternativas de baking com referências visuais fixas. |
+| [`game-post-processing`](skills/game-dev/game-post-processing/SKILL.md) | Mede o custo dos efeitos, avalia HDR e verifica artefatos temporais em movimento. |
+| [`game-audio-performance`](skills/game-dev/game-audio-performance/SKILL.md) | Investiga latência, cortes, decodificação, streaming e custo de espacialização. |
+| [`comfyui-local`](skills/game-dev/comfyui-local/SKILL.md) | Inspeciona o servidor local e adapta fluxos de geração de imagens e modelos 3D. |
+| [`tripo-game-models`](skills/game-dev/tripo-game-models/SKILL.md) | Prepara modelos para jogos usando o servidor MCP do Tripo configurado pelo usuário. |
+| [`tripo-game-optimization`](skills/game-dev/tripo-game-optimization/SKILL.md) | Avalia retopologia, texturas e exportações do Tripo por custo na cena e fidelidade. |
+| [`glb-asset-pipeline`](skills/game-dev/glb-asset-pipeline/SKILL.md) | Audita geometria, LODs, materiais e texturas e valida a importação na engine. |
+| [`game-release`](skills/game-dev/game-release/SKILL.md) | Revisa e executa um fluxo de distribuição existente com testes dos artefatos finais. |
+| [`electron-game-release`](skills/game-dev/electron-game-release/SKILL.md) | Inspeciona o projeto atual, confirma os dados e gera scripts de build, empacotamento, assinatura e release para jogos Electron. |
+
+Para usar depois de instalar a skill, abra o repositório do jogo e peça “Use $electron-game-release para preparar os scripts de distribuição deste projeto”. Veja [como funciona a confirmação](skills/README.md#game-dev).
 
 <a id="instalacao"></a>
 ## 🚀 Como usar

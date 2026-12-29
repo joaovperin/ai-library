@@ -1,0 +1,4 @@
+interface:
+  display_name: "Modelos de jogo com Tripo3D"
+  short_description: "Gere objetos por MCP e valide o GLB na cena"
+  default_prompt: "Use $tripo-game-models para criar um objeto de jogo no Tripo Studio a partir da referência e verificar o GLB."

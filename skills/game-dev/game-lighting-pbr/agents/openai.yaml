@@ -1,0 +1,4 @@
+interface:
+  display_name: "Iluminação, PBR e sombras"
+  short_description: "Meça o custo da luz sem perder a intenção visual"
+  default_prompt: "Use $game-lighting-pbr para avaliar luzes, materiais e sombras com capturas comparáveis."

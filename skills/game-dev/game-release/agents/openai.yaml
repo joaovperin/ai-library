@@ -1,0 +1,4 @@
+interface:
+  display_name: "Validação de releases de jogos"
+  short_description: "Valide builds, pacotes, conteúdo e inicialização"
+  default_prompt: "Use $game-release para revisar o pipeline existente e validar uma versão local do jogo."

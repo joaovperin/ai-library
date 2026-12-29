@@ -1,0 +1,4 @@
+interface:
+  display_name: "Otimização de modelos Tripo3D"
+  short_description: "Compare topologia, LOD, texturas e custo na GPU"
+  default_prompt: "Use $tripo-game-optimization para otimizar o modelo Tripo selecionado, preservar a origem e medir o custo em cena."

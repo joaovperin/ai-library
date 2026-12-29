@@ -1,0 +1,4 @@
+interface:
+  display_name: "ComfyUI para produção de jogos"
+  short_description: "Prepare workflows e valide assets no motor de destino"
+  default_prompt: "Use $comfyui-local para inspecionar os workflows deste jogo e preparar um protótipo otimizado."

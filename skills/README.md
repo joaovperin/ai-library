@@ -4,6 +4,38 @@
 
 Cada skill tem uma pasta própria dentro de um tema. O arquivo [SKILL.md](devops/github-auto-updater/SKILL.md) contém as instruções e a versão em `metadata.version`. Os exemplos usam a skill `github-auto-updater`. Execute os comandos na raiz do repositório.
 
+<a id="game-dev"></a>
+## 🎮 Game Dev
+
+Escolha as skills conforme a tarefa. Para uma primeira análise, registre a cena, o hardware e o orçamento por quadro. Use a mesma câmera e qualidade para verificar as mudanças.
+
+| Skill | Quando usar |
+| --- | --- |
+| [`game-render-performance`](game-dev/game-render-performance/SKILL.md) | Localiza gargalos de CPU, GPU e memória, analisa tempos de quadro e inventaria cenas glTF. |
+| [`game-lighting-pbr`](game-dev/game-lighting-pbr/SKILL.md) | Compara materiais, iluminação, sombras e alternativas de baking com referências visuais fixas. |
+| [`game-post-processing`](game-dev/game-post-processing/SKILL.md) | Mede o custo dos efeitos, avalia HDR e verifica artefatos temporais em movimento. |
+| [`game-audio-performance`](game-dev/game-audio-performance/SKILL.md) | Investiga latência, cortes, decodificação, streaming e custo de espacialização. |
+| [`comfyui-local`](game-dev/comfyui-local/SKILL.md) | Inspeciona o servidor local e adapta fluxos de geração de imagens e modelos 3D. |
+| [`tripo-game-models`](game-dev/tripo-game-models/SKILL.md) | Prepara modelos para jogos usando o servidor MCP do Tripo configurado pelo usuário. |
+| [`tripo-game-optimization`](game-dev/tripo-game-optimization/SKILL.md) | Avalia retopologia, texturas e exportações do Tripo por custo na cena e fidelidade. |
+| [`glb-asset-pipeline`](game-dev/glb-asset-pipeline/SKILL.md) | Audita geometria, LODs, materiais e texturas e valida a importação na engine. |
+| [`game-release`](game-dev/game-release/SKILL.md) | Revisa e executa um fluxo de distribuição existente com testes dos artefatos finais. |
+| [`electron-game-release`](game-dev/electron-game-release/SKILL.md) | Cria o fluxo de distribuição e assinatura de um jogo Electron após confirmação. |
+
+> Use $game-render-performance para identificar por que o corredor perde quadros. Compare a câmera parada e em movimento. Preserve a resolução e as sombras.
+
+> Use $tripo-game-models para preparar uma cadeira de madeira e $glb-asset-pipeline para avaliar a silhueta e o custo de 50 instâncias. Mostre o orçamento antes de gerar.
+
+Cada skill pode ser instalada separadamente. As do Tripo precisam de um servidor MCP configurado e pedem a configuração quando ele está ausente. Os testes do catálogo usam dados sintéticos e não geram ativos nem consomem créditos.
+
+### Criar scripts para um jogo Electron
+
+A skill [`electron-game-release`](game-dev/electron-game-release/SKILL.md) cria scripts sob medida para o repositório aberto. Para instalar somente essa skill, selecione a pasta `skills/game-dev/electron-game-release` conforme o guia abaixo.
+
+> Use $electron-game-release para gerar scripts de release deste jogo. Quero comparar a versão portable com a pasta desempacotada e preparar assinatura no Windows.
+
+A primeira resposta traz os dados inferidos de manifestos como `package.json` e `Cargo.toml`, perguntas sobre lacunas e um pedido de confirmação. A criação de arquivos só começa após a aprovação. Veja os [critérios de empacotamento](game-dev/electron-game-release/references/implementacao.md) e as [opções de assinatura](game-dev/electron-game-release/references/assinatura.md).
+
 <a id="instalacao"></a>
 ## 🚀 Instalação
 

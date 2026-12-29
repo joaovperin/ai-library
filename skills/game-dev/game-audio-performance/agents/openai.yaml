@@ -1,0 +1,4 @@
+interface:
+  display_name: "Desempenho de áudio em jogos"
+  short_description: "Meça latência, vozes, streaming e uso de memória"
+  default_prompt: "Use $game-audio-performance para investigar engasgos de áudio, memória e latência de resposta."
