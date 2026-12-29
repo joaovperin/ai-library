@@ -51,6 +51,14 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
 
+          function Resolve-GitCommit([string]$Ref) {
+            $out = (& git rev-parse -q --verify "$Ref^{commit}" 2>$null)
+            $code = $LASTEXITCODE
+            $global:LASTEXITCODE = 0
+            if ($code -eq 0 -and $out) { return "$out".Trim() }
+            return $null
+          }
+
           # Adapte a leitura da versão para a fonte de verdade do projeto (Cargo.toml, package.json, .csproj etc.).
           $manifest = Get-Content -Raw -LiteralPath 'Cargo.toml'
           if ($manifest -notmatch '(?ms)^\[package\].*?^version\s*=\s*"(\d+\.\d+\.\d+)"') {
@@ -60,12 +68,16 @@ jobs:
           $tag = "v$version"
           $sha = $env:GITHUB_SHA
 
-          $releases = (gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=50") | ConvertFrom-Json
+          $releasesJson = & gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=50"
+          if ($LASTEXITCODE -ne 0) {
+            throw 'Falha ao consultar releases existentes na API do GitHub.'
+          }
+          $releases = @($releasesJson | ConvertFrom-Json)
 
           # 1. Idempotência: se já existe release publicada para este SHA, encerra sem duplicar.
           foreach ($rel in $releases) {
             if ($rel.draft) { continue }
-            $relCommit = (git rev-parse -q --verify "$($rel.tag_name)^{commit}" 2>$null)
+            $relCommit = Resolve-GitCommit $rel.tag_name
             if ($relCommit -eq $sha) {
               Write-Host "Release $($rel.tag_name) já publicada para o commit $sha."
               "skip=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
@@ -78,17 +90,19 @@ jobs:
           # 2. Proteção de histórico: impede publicar um commit ancestral sobre uma release mais recente.
           $latestStable = $releases | Where-Object { -not $_.draft -and -not $_.prerelease } | Select-Object -First 1
           if ($latestStable) {
-            $latestCommit = (git rev-parse -q --verify "$($latestStable.tag_name)^{commit}" 2>$null)
+            $latestCommit = Resolve-GitCommit $latestStable.tag_name
             if ($latestCommit -and $latestCommit -ne $sha) {
-              git merge-base --is-ancestor $sha $latestCommit
-              if ($LASTEXITCODE -eq 0) {
+              & git merge-base --is-ancestor $sha $latestCommit
+              $isAncestor = ($LASTEXITCODE -eq 0)
+              $global:LASTEXITCODE = 0
+              if ($isAncestor) {
                 throw "O commit $sha é ancestral da release estável $($latestStable.tag_name) ($latestCommit)."
               }
             }
           }
 
           # 3. Proteção de tag: nunca recicla uma versão já publicada em outro commit.
-          $existingTagCommit = (git rev-parse -q --verify "refs/tags/$tag^{commit}" 2>$null)
+          $existingTagCommit = Resolve-GitCommit "refs/tags/$tag"
           if ($existingTagCommit -and $existingTagCommit -ne $sha) {
             throw "A tag $tag já existe no commit $existingTagCommit. Incremente a versão antes de publicar."
           }
@@ -105,6 +119,7 @@ jobs:
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           "stale_draft_id=$staleDraftId" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          exit 0
 
       - name: Run tests
         if: steps.meta.outputs.skip != 'true'
@@ -151,8 +166,8 @@ jobs:
               $thumbprint = $cert.Thumbprint
 
               Export-Certificate -Cert $cert -FilePath $cerPath -Force | Out-Null
-              Import-Certificate -FilePath $cerPath -CertStoreLocation 'Cert:\CurrentUser\Root' | Out-Null
-              Import-Certificate -FilePath $cerPath -CertStoreLocation 'Cert:\CurrentUser\TrustedPublisher' | Out-Null
+              Import-Certificate -FilePath $cerPath -CertStoreLocation 'Cert:\LocalMachine\Root' | Out-Null
+              Import-Certificate -FilePath $cerPath -CertStoreLocation 'Cert:\LocalMachine\TrustedPublisher' | Out-Null
 
               $sig = Set-AuthenticodeSignature -FilePath $env:ARTIFACT_NAME -Certificate $cert -HashAlgorithm SHA256 -TimestampServer 'http://timestamp.digicert.com'
               if ($sig.Status -ne 'Valid') {
@@ -163,6 +178,8 @@ jobs:
               Remove-Item -LiteralPath $cerPath -Force -ErrorAction SilentlyContinue
               if ($thumbprint) {
                 Remove-Item -Path "Cert:\CurrentUser\My\$thumbprint" -Force -ErrorAction SilentlyContinue
+                Remove-Item -Path "Cert:\LocalMachine\Root\$thumbprint" -Force -ErrorAction SilentlyContinue
+                Remove-Item -Path "Cert:\LocalMachine\TrustedPublisher\$thumbprint" -Force -ErrorAction SilentlyContinue
               }
             }
           }
@@ -193,7 +210,10 @@ jobs:
           $ErrorActionPreference = 'Stop'
 
           if (-not [string]::IsNullOrWhiteSpace($env:STALE_DRAFT_ID)) {
-            gh api -X DELETE "repos/$env:GITHUB_REPOSITORY/releases/$env:STALE_DRAFT_ID"
+            & gh api -X DELETE "repos/$env:GITHUB_REPOSITORY/releases/$env:STALE_DRAFT_ID"
+            if ($LASTEXITCODE -ne 0) {
+              throw "Falha ao remover rascunho anterior (ID $env:STALE_DRAFT_ID)."
+            }
           }
 
           $createArgs = @(
@@ -213,7 +233,11 @@ jobs:
             throw "Falha ao criar rascunho da release $env:TAG."
           }
 
-          $releases = (gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=20") | ConvertFrom-Json
+          $releasesJson = & gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=20"
+          if ($LASTEXITCODE -ne 0) {
+            throw 'Falha ao consultar rascunhos na API do GitHub.'
+          }
+          $releases = @($releasesJson | ConvertFrom-Json)
           $draft = $releases | Where-Object { $_.draft -and $_.tag_name -eq $env:TAG } | Select-Object -First 1
           if (-not $draft) {
             throw "Rascunho $env:TAG não encontrado na API do GitHub."
@@ -234,9 +258,13 @@ jobs:
           }
 
           $makeLatest = if ($env:IS_PRERELEASE -eq 'true') { 'false' } else { 'true' }
-          $published = (gh api -X PATCH "repos/$env:GITHUB_REPOSITORY/releases/$($draft.id)" `
+          $publishedJson = & gh api -X PATCH "repos/$env:GITHUB_REPOSITORY/releases/$($draft.id)" `
             -F draft=false `
-            -f "make_latest=$makeLatest") | ConvertFrom-Json
+            -f "make_latest=$makeLatest"
+          if ($LASTEXITCODE -ne 0) {
+            throw "Falha ao publicar rascunho da release $env:TAG."
+          }
+          $published = $publishedJson | ConvertFrom-Json
 
           $pubAsset = $published.assets | Where-Object { $_.name -eq $env:ASSET_NAME } | Select-Object -First 1
           $expectedUrl = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:TAG/$env:ASSET_NAME"
