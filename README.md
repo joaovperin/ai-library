@@ -8,25 +8,26 @@
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-0F766E)](https://agentskills.io/specification)
 [![MCP](https://img.shields.io/badge/Model_Context_Protocol-334155)](https://modelcontextprotocol.io/)
 
-[Catálogo](#catalogo) · [Como usar](#instalacao) · [Atualizações](#atualizacoes) · [Adicionar recursos](#criar)
+[Catálogo](#catalogo) · [Instalação](#instalacao) · [Atualizações](#atualizacoes) · [Versionamento e Changelog](#criar)
 
 </div>
 
-A **AI Library** reúne recursos que reutilizo ao trabalhar com assistentes de IA. A ideia é levar instruções, papéis de agentes e conexões com ferramentas de um projeto para outro, mantendo cada recurso independente.
+A **AI Library** reúne recursos que reutilizo ao trabalhar com assistentes de IA. A ideia é levar instruções, papéis de agentes e conexões com ferramentas de um projeto para outro, mantendo cada recurso independente, versionado e com seu próprio histórico de mudanças (`CHANGELOG.md`).
 
 <a id="catalogo"></a>
 ## 📚 Catálogo
 
 | Categoria | Para que serve | Disponibilidade |
 | --- | --- | --- |
-| [Skills](skills/README.md) | Ensinar um procedimento ao assistente, como publicar uma nova versão de um app. | Disponível |
+| [Skills](skills/README.md) | Ensinar um procedimento ao assistente, como publicar uma nova versão de um app ou atualizar a própria biblioteca. | Disponível |
 | [Agentes](agents/game-dev/optimizer/README.md) | Definir um papel, as ferramentas permitidas e o resultado esperado para uma tarefa. | Disponível |
 | Servidores MCP | Conectar assistentes a ferramentas e fontes de dados pelo Model Context Protocol. | Planejado |
 
-### Disponível para instalar
+### ⚙️ DevOps e manutenção
 
 | Recurso | Tipo | Tema | O que faz |
 | --- | --- | --- | --- |
+| [`ai-library-updater`](skills/devops/ai-library-updater/SKILL.md) | Skill | DevOps | Atualiza skills instaladas a partir da AI Library perguntando se deseja atualizar todas, um tema específico ou uma única skill. |
 | [`github-auto-updater`](skills/devops/github-auto-updater/SKILL.md) | Skill | DevOps | Publicação de releases, verificação manual e periódica, aviso de versão nova e instalação por escolha do usuário. |
 
 ### 🎮 Game Dev
@@ -49,46 +50,112 @@ O agente [**Optimizer**](agents/game-dev/optimizer/README.md) investiga problema
 Para usar depois de instalar a skill, abra o repositório do jogo e peça “Use $electron-game-release para preparar os scripts de distribuição deste projeto”. Veja [como funciona a confirmação](skills/README.md#game-dev).
 
 <a id="instalacao"></a>
-## 🚀 Como usar
+## 🚀 Como instalar skills
 
-Escolha um recurso no catálogo e siga o guia da categoria. Para instalar a primeira skill, cole este pedido em uma sessão local do seu assistente com acesso ao GitHub e aos seus arquivos.
+O [gerenciador de skills](scripts/skills.py) requer Python 3.10+ (apenas biblioteca padrão) e suporta os provedores `antigravity`, `codex`, `orca` e `claude`.
 
-```text
-Instale a skill github-auto-updater para meu usuário nesta ferramenta.
-Use https://github.com/joaovperin/ai-library.git na branch main.
-Siga skills/README.md e copie a pasta skills/devops/github-auto-updater.
-Confira a versão existente, preserve alterações locais e informe o destino final.
-```
+### Pelo terminal
 
-**Instalação de skills por ferramenta**<br>
-[Codex](skills/README.md#codex) · [Google Antigravity](skills/README.md#google-antigravity) · [Orca](skills/README.md#orca-com-codex-local) · [Claude Code](skills/README.md#claude-code)
+O gerenciador executa automaticamente o **hook de segurança com [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector)** (`scripts/skillspector_hook.py`, modo `--no-llm`) antes de instalar ou atualizar qualquer skill:
 
-Para explorar a biblioteca no terminal, clone o repositório e liste as skills disponíveis.
+- **`APPROVE`**: instala/atualiza automaticamente.
+- **`CAUTION`**: pausa antes de alterar arquivos, exibe os achados e exige revisão + `--allow-caution`.
+- **`REJECT`** (ou scanner ausente/com falha): bloqueia a operação.
 
 ```sh
 git clone https://github.com/joaovperin/ai-library.git
 cd ai-library
+
+# Listar temas e skills disponíveis
+python scripts/skills.py themes
 python scripts/skills.py list
+
+# Inspecionar skills com NVIDIA SkillSpector sem instalar
+python scripts/skills.py inspect --all
+
+# Instalar TODAS as skills (executa o hook SkillSpector antes de copiar)
+python scripts/skills.py install antigravity --all
+
+# Instalar somente skills de um tema/tipo específico (ex.: game-dev ou devops)
+python scripts/skills.py install antigravity --theme game-dev
+
+# Instalar somente uma skill específica
+python scripts/skills.py install antigravity github-auto-updater
 ```
 
-O [gerenciador de skills](scripts/skills.py) requer Python 3.10 ou superior. Os comandos de instalação e atualização são específicos dessa categoria.
+Substitua `antigravity` por `codex`, `orca` ou `claude` conforme a ferramenta usada. Se uma skill retornar `CAUTION` e você confirmar após revisar os achados, adicione `--allow-caution`. Veja os diretórios de destino e detalhes de recarga por ferramenta em [skills/README.md](skills/README.md#instalacao):
+[Codex](skills/README.md#codex) · [Google Antigravity](skills/README.md#google-antigravity) · [Orca](skills/README.md#orca-com-codex-local) · [Claude Code](skills/README.md#claude-code)
+
+### Pedindo diretamente ao agente
+
+Cole este pedido em uma sessão local com acesso ao GitHub e aos seus arquivos:
+
+```text
+Instale a skill ai-library-updater (ou todas as skills) para meu usuário nesta ferramenta.
+Use https://github.com/joaovperin/ai-library.git na branch main.
+Siga skills/README.md, confira versões existentes, preserve alterações locais e informe o destino final.
+```
 
 <a id="atualizacoes"></a>
-## 🔄 Atualizações
+## 🔄 Como atualizar skills
 
-Cada recurso pode evoluir no próprio ritmo. Nas skills, a versão fica em `metadata.version` no arquivo `SKILL.md`. Para atualizar uma cópia instalada, siga o [guia de atualização e backup](skills/README.md#atualizacoes). O comando `git pull` atualiza apenas o clone da biblioteca.
+Cada skill evolui de forma independente com versão SemVer em `metadata.version` (`SKILL.md`) e histórico resumido em `CHANGELOG.md`.
+
+### Opção 1 — Usando a skill `ai-library-updater`
+
+Depois de instalada, peça ao agente para atualizar as skills da AI Library (ex.: `Use $ai-library-updater`). A skill sincroniza o clone do repositório, consulta versões instaladas e **pergunta se você quer atualizar**:
+
+1. **Todas as skills**;
+2. **Somente de um tema/tipo específico** (ex.: `devops`, `game-dev`); ou
+3. **Somente uma skill específica**.
+
+Antes de aplicar, ela exibe as novidades do `CHANGELOG.md` e preserva versões locais mais novas criando backup automático de versões substituídas.
+
+### Opção 2 — Pelo terminal
+
+```sh
+cd ai-library
+git pull --ff-only
+
+# Conferir quais skills estão instaladas ou desatualizadas
+python scripts/skills.py status antigravity
+
+# Atualizar TODAS as skills
+python scripts/skills.py update antigravity --all
+
+# Atualizar somente um tema/tipo específico
+python scripts/skills.py update antigravity --theme game-dev
+
+# Atualizar somente uma skill específica
+python scripts/skills.py update antigravity github-auto-updater
+
+# Opcional: atualizar apenas skills já instaladas, sem instalar skills novas
+python scripts/skills.py update antigravity --all --installed-only
+```
+
+- `git pull --ff-only` atualiza apenas o clone local do repositório.
+- `scripts/skills.py update` compara `metadata.version`, mantém versões locais iguais ou superiores, cria backup automático antes de trocar uma versão anterior e mostra o resumo do `CHANGELOG.md` das versões aplicadas.
+- Veja a tabela completa de comportamentos em [skills/README.md](skills/README.md#atualizacoes).
 
 <a id="criar"></a>
-## 🛠️ Adicionar recursos
+## 🛠️ Adicionar recursos, versionamento e changelog
 
-Organize os arquivos por **categoria → tema → nome**. A estrutura abaixo mostra os caminhos adotados para skills e os propostos para as próximas categorias.
+Organize os arquivos por **categoria → tema → nome**.
 
 | Categoria | Caminho | O que documentar |
 | --- | --- | --- |
-| Skills | `skills/<tema>/<nome>/` | Quando usar, instruções, versão e como verificar o resultado. |
+| Skills | `skills/<tema>/<nome>/` | `SKILL.md` (com `metadata.version`), `CHANGELOG.md` (histórico resumido por versão) e `agents/openai.yaml`. |
 | Agentes | `agents/<tema>/<nome>/` | Responsabilidades, ferramentas, limites e exemplos de entrada e saída. |
 | Servidores MCP | `mcp/<tema>/<nome>/` | Dependências, clientes compatíveis, configuração, permissões e teste de conexão. |
 
+Sempre que aprimorar uma skill, incremente a versão e registre o resumo da mudança no `CHANGELOG.md`:
+
+```sh
+python scripts/skills.py bump <nome-da-skill> patch --note "Resumo curto da alteração."
+python scripts/skills.py check --base origin/main
+python -B -m unittest discover -s tests -v
+```
+
 Ao publicar um recurso, adicione um link ao catálogo e inclua um exemplo de uso. Documente os nomes das variáveis de ambiente necessárias e use valores fictícios nos exemplos.
 
-[Como criar e versionar uma skill](skills/README.md#criar) · [Orientações de manutenção](AGENTS.md)
+[Guia completo de skills](skills/README.md#criar) · [Orientações de manutenção (AGENTS.md)](AGENTS.md)

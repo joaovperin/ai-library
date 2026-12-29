@@ -2,7 +2,7 @@
 name: comfyui-local
 description: Usar ComfyUI local para criar e validar assets de jogos com workflows existentes. Abrange referências, texturas, objetos 3D, áudio e lotes retomáveis sem depender de caminhos ou nós fixos.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # ComfyUI para produção de jogos

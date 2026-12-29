@@ -2,7 +2,7 @@
 name: game-release
 description: Executar e auditar o pipeline de distribuição existente de um jogo web, desktop ou nativo. Use para validar builds, assets, ZIPs, instaladores e funcionamento do artefato final.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Validação de releases de jogos

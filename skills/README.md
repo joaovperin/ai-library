@@ -1,8 +1,16 @@
 # Skills da AI Library
 
-[← Voltar ao catálogo](../README.md#catalogo) · [Instalar](#instalacao) · [Atualizar](#atualizacoes) · [Criar e versionar](#criar)
+[← Voltar ao catálogo](../README.md#catalogo) · [Instalar](#instalacao) · [Atualizar](#atualizacoes) · [Criar, versionar e changelog](#criar)
 
-Cada skill tem uma pasta própria dentro de um tema. O arquivo [SKILL.md](devops/github-auto-updater/SKILL.md) contém as instruções e a versão em `metadata.version`. Os exemplos usam a skill `github-auto-updater`. Execute os comandos na raiz do repositório.
+Cada skill tem uma pasta própria dentro de um tema. O arquivo `SKILL.md` contém as instruções e a versão em `metadata.version`, e o arquivo `CHANGELOG.md` registra de forma resumida o que mudou em cada versão. Execute os comandos abaixo na raiz do repositório.
+
+<a id="devops"></a>
+## ⚙️ DevOps e manutenção
+
+| Skill | Quando usar |
+| --- | --- |
+| [`ai-library-updater`](devops/ai-library-updater/SKILL.md) | Atualiza skills instaladas a partir da AI Library perguntando se deseja atualizar todas, um tema específico ou uma única skill. |
+| [`github-auto-updater`](devops/github-auto-updater/SKILL.md) | Publica releases na `main`, verifica atualizações e instala apenas por escolha do usuário. |
 
 <a id="game-dev"></a>
 ## 🎮 Game Dev
@@ -26,7 +34,7 @@ Escolha as skills conforme a tarefa. Para uma primeira análise, registre a cena
 
 > Use $tripo-game-models para preparar uma cadeira de madeira e $glb-asset-pipeline para avaliar a silhueta e o custo de 50 instâncias. Mostre o orçamento antes de gerar.
 
-Cada skill pode ser instalada separadamente. As do Tripo precisam de um servidor MCP configurado e pedem a configuração quando ele está ausente. Os testes do catálogo usam dados sintéticos e não geram ativos nem consomem créditos.
+Cada skill pode ser instalada separadamente, por tema ou todas de uma vez. As do Tripo precisam de um servidor MCP configurado e pedem a configuração quando ele está ausente. Os testes do catálogo usam dados sintéticos e não geram ativos nem consomem créditos.
 
 ### Criar scripts para um jogo Electron
 
@@ -41,37 +49,40 @@ A primeira resposta traz os dados inferidos de manifestos como `package.json` e 
 
 ### Peça diretamente ao agente
 
-Cole o pedido abaixo em uma sessão local com acesso ao GitHub e ao sistema de arquivos. O agente deve copiar a pasta inteira da skill, sem criar o nível `devops` no destino.
+Cole o pedido abaixo em uma sessão local com acesso ao GitHub e ao sistema de arquivos. O agente deve copiar a pasta inteira da skill, sem criar o nível do tema (`devops` ou `game-dev`) no destino.
 
 ```text
-Instale a skill github-auto-updater para meu usuário nesta ferramenta.
+Instale a skill ai-library-updater (ou todas as skills) para meu usuário nesta ferramenta.
 Use https://github.com/joaovperin/ai-library.git na branch main.
-A pasta da skill é skills/devops/github-auto-updater.
-Revise o conteúdo, confira a versão instalada e siga o guia em skills/README.md.
-Preserve alterações locais e informe a versão instalada e o caminho final.
+Revise o conteúdo, confira as versões instaladas e siga o guia em skills/README.md.
+Preserve alterações locais e informe as versões instaladas e o caminho final.
 ```
 
 No Codex com o instalador de skills disponível, também é possível usar o link direto.
 
 ```text
-$skill-installer https://github.com/joaovperin/ai-library/tree/main/skills/devops/github-auto-updater
+$skill-installer https://github.com/joaovperin/ai-library/tree/main/skills/devops/ai-library-updater
 ```
 
 ### Pelo terminal
 
-Use Git e Python 3.10 ou superior. Os exemplos usam `python`. Se necessário, substitua por `python3` ou `py -3`. O script usa apenas a biblioteca padrão.
+Use Git, Python 3.10 ou superior e o **[NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector)** (`skillspector` no `PATH`). Os exemplos usam `python`. Se necessário, substitua por `python3` ou `py -3`. O script usa apenas a biblioteca padrão e executa automaticamente o hook `scripts/skillspector_hook.py` (`--no-llm`) antes de instalar ou atualizar qualquer skill (`APPROVE` prossegue; `CAUTION` pausa e exige revisão + `--allow-caution`; `REJECT` bloqueia).
 
 ```sh
 git clone https://github.com/joaovperin/ai-library.git
 cd ai-library
+python scripts/skills.py themes
 python scripts/skills.py list
+python scripts/skills.py inspect --all
 ```
 
-Execute o comando do seu ambiente na raiz do clone. A instalação é global para seu usuário. O símbolo `~` representa a pasta pessoal.
+Execute o comando do seu ambiente na raiz do clone. Você pode instalar **todas** (`--all`), **por tema/tipo** (`--theme <tema>`) ou **uma skill específica** (`<nome>`). A instalação é global para seu usuário. O símbolo `~` representa a pasta pessoal.
 
 #### Codex
 
 ```sh
+python scripts/skills.py install codex --all
+python scripts/skills.py install codex --theme game-dev
 python scripts/skills.py install codex github-auto-updater
 ```
 
@@ -80,6 +91,8 @@ O script usa `~/.agents/skills/`, diretório pessoal do [Codex](https://develope
 #### Google Antigravity
 
 ```sh
+python scripts/skills.py install antigravity --all
+python scripts/skills.py install antigravity --theme game-dev
 python scripts/skills.py install antigravity github-auto-updater
 ```
 
@@ -88,6 +101,8 @@ Usa `~/.gemini/config/skills/`. No CLI, execute `/skills reload`. No app, inicie
 #### Orca com Codex local
 
 ```sh
+python scripts/skills.py install orca --all
+python scripts/skills.py install orca --theme game-dev
 python scripts/skills.py install orca github-auto-updater
 ```
 
@@ -96,42 +111,62 @@ Execute no terminal da conta Codex ativa no Orca. O script usa `$CODEX_HOME/skil
 #### Claude Code
 
 ```sh
+python scripts/skills.py install claude --all
+python scripts/skills.py install claude --theme game-dev
 python scripts/skills.py install claude github-auto-updater
 ```
 
 Usa `~/.claude/skills/` no perfil padrão do [Claude Code](https://code.claude.com/docs/en/skills). Consulte `/skills` e execute `/github-auto-updater`.
 
 > [!TIP]
-> Para instalar manualmente, copie a pasta [github-auto-updater](devops/github-auto-updater) para o diretório da ferramenta. Verifique se o caminho termina em `github-auto-updater/SKILL.md`. Mantenha a subpasta `agents/` junto com o arquivo.
+> Para instalar manualmente, copie a pasta da skill (ex.: [github-auto-updater](devops/github-auto-updater)) para o diretório da ferramenta. Verifique se o caminho termina em `<nome>/SKILL.md`. Mantenha `CHANGELOG.md`, `references/`, `scripts/` e `agents/` juntos com o arquivo.
 
 <a id="atualizacoes"></a>
-## 🔄 Atualizar uma skill
+## 🔄 Atualizar skills
 
-No clone local, baixe as mudanças, confira a versão e repita a instalação. Troque `codex` por `orca`, `antigravity` ou `claude` conforme o destino original.
+### Pela skill `ai-library-updater`
+
+Peça ao agente para atualizar as skills da AI Library (`Use $ai-library-updater`). A skill sincroniza o repositório, consulta o status e pergunta se você quer atualizar **todas**, **somente de um tema específico** ou **somente uma skill**.
+
+### Pelo terminal
+
+No clone local, baixe as mudanças, confira o status e execute `update`. Troque `antigravity` por `codex`, `orca` ou `claude` conforme o destino original.
 
 ```sh
 git pull --ff-only
-python scripts/skills.py list
-python scripts/skills.py install codex github-auto-updater
+python scripts/skills.py status antigravity
+
+# Todas as skills
+python scripts/skills.py update antigravity --all
+
+# Somente um tema/tipo específico
+python scripts/skills.py update antigravity --theme game-dev
+
+# Somente uma skill específica
+python scripts/skills.py update antigravity github-auto-updater
+
+# Apenas skills já instaladas (ignora novas skills do catálogo)
+python scripts/skills.py update antigravity --all --installed-only
 ```
 
 | Situação | Resultado |
 | --- | --- |
-| Primeira instalação | Copia somente a skill escolhida. |
+| Primeira instalação | Copia a(s) skill(s) selecionada(s) (ou ignora se `--installed-only` estiver ativo). |
 | Versão local igual ou superior | Mantém os arquivos existentes. |
-| Versão do repositório superior | Guarda um backup da pasta anterior e mostra seu caminho antes de concluir a troca. |
-| Cópia antiga sem versão | Se o conteúdo do SKILL.md for idêntico fora do campo de versão, guarda um backup e atualiza. Se houver diferenças, interrompe para revisão manual. |
+| Versão do repositório superior | Guarda um backup da pasta anterior, mostra seu caminho, atualiza e imprime o resumo do `CHANGELOG.md`. |
+| Cópia antiga sem versão | Se o conteúdo do `SKILL.md` for idêntico fora do campo de versão, guarda um backup e atualiza. Se houver diferenças, interrompe para revisão manual. |
 
-A atualização ocorre quando você executa o comando. Cada ferramenta lê a cópia instalada. Revise as mudanças antes de usar uma nova versão, especialmente se a skill incluir scripts.
+A atualização ocorre quando você executa o comando. Cada ferramenta lê a cópia instalada. Revise as mudanças no `CHANGELOG.md` antes de usar uma nova versão, especialmente se a skill incluir scripts.
 
 <a id="criar"></a>
-## 🛠️ Criar e versionar skills
+## 🛠️ Criar, versionar e registrar changelog
 
 ```text
 skills/
 └── devops/
     └── github-auto-updater/
         ├── SKILL.md
+        ├── CHANGELOG.md
         └── agents/
             └── openai.yaml
 ```
@@ -151,13 +186,22 @@ description: Descreva a tarefa e quando o agente deve usar esta skill.
 Explique as decisões, os limites e como verificar o resultado.
 ```
 
-Cada skill segue [SemVer](https://semver.org/lang/pt-BR/) de forma independente. Use `patch` para correções, `minor` para adições compatíveis e `major` para mudanças incompatíveis. Ao modificar uma skill, incremente a versão antes da publicação.
+Crie também `skills/<tema>/<nome>/CHANGELOG.md` registrando de forma resumida cada versão:
 
-Este repositório é a fonte oficial. Se você melhorou uma cópia instalada, traga a mudança para a pasta correspondente aqui, valide e, com autorização, faça push ou abra um pull request. Confira o CI e distribua a revisão aprovada a partir do Git.
+```markdown
+# Changelog
+
+## 1.0.0
+- Versão inicial com resumo curto do que a skill entrega.
+```
+
+Cada skill segue [SemVer](https://semver.org/lang/pt-BR/) de forma independente. Use `patch` para correções, `minor` para adições compatíveis e `major` para mudanças incompatíveis. Ao modificar uma skill, incremente a versão e atualize o `CHANGELOG.md` antes da publicação:
 
 ```sh
-python scripts/skills.py bump github-auto-updater patch
+python scripts/skills.py bump github-auto-updater patch --note "Resumo curto da melhoria."
 python scripts/skills.py check --base origin/main
 ```
 
-O [GitHub Actions](../.github/workflows/skills.yml) verifica o catálogo e acusa mudanças em arquivos de uma skill sem incremento de versão nos pushes e pull requests da `main`. Mudanças apenas na documentação geral não exigem alterar versões. Veja também as [orientações de manutenção](../AGENTS.md).
+Este repositório é a fonte oficial. Se você melhorou uma cópia instalada, traga a mudança para a pasta correspondente aqui, valide e, com autorização, faça push ou abra um pull request. Confira o CI e distribua a revisão aprovada a partir do Git.
+
+O [GitHub Actions](../.github/workflows/skills.yml) verifica o catálogo, a presença e validade do `CHANGELOG.md` e acusa mudanças em arquivos de uma skill sem incremento de versão nos pushes e pull requests da `main`. Mudanças apenas na documentação geral não exigem alterar versões. Veja também as [orientações de manutenção](../AGENTS.md).

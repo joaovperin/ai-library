@@ -2,7 +2,7 @@
 name: tripo-game-models
 description: Gerar modelos 3D de jogo com Tripo3D por texto, imagem ou múltiplas vistas via MCP do Tripo Studio, com orçamento de geometria, materiais PBR e exportação GLB.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Modelos de jogo com Tripo3D

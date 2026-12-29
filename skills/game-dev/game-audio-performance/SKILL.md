@@ -2,7 +2,7 @@
 name: game-audio-performance
 description: Diagnosticar travadas, latência, memória e continuidade de áudio em jogos web e nativos. Use em carregamento, streaming, áudio espacial, muitas fontes e troca de dispositivos.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Desempenho de áudio em jogos
