@@ -4,6 +4,15 @@
 
 Cada skill tem uma pasta própria dentro de um tema. O arquivo [SKILL.md](devops/github-auto-updater/SKILL.md) contém as instruções e a versão em `metadata.version`. Os exemplos usam a skill `github-auto-updater`. Execute os comandos na raiz do repositório.
 
+<a id="game-dev"></a>
+## 🎮 Game Dev
+
+A skill [`electron-game-release`](game-dev/electron-game-release/SKILL.md) cria scripts sob medida para o repositório aberto. Para instalar somente essa skill, selecione a pasta `skills/game-dev/electron-game-release` conforme o guia abaixo.
+
+> Use $electron-game-release para gerar scripts de release deste jogo. Quero comparar a versão portable com a pasta desempacotada e preparar assinatura no Windows.
+
+A primeira resposta traz os dados inferidos de manifestos como `package.json` e `Cargo.toml`, perguntas sobre lacunas e um pedido de confirmação. A criação de arquivos só começa após a aprovação. Veja os [critérios de empacotamento](game-dev/electron-game-release/references/implementacao.md) e as [opções de assinatura](game-dev/electron-game-release/references/assinatura.md).
+
 <a id="instalacao"></a>
 ## 🚀 Instalação
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Distribuição de jogos Electron"
+  short_description: "Planeje e gere scripts de build, pacotes e assinatura"
+  default_prompt: "Use $electron-game-release para propor os scripts de release deste jogo e aguardar minha confirmação antes de gerá-los."

@@ -29,6 +29,14 @@ A **AI Library** reúne recursos que reutilizo ao trabalhar com assistentes de I
 | --- | --- | --- | --- |
 | [`github-auto-updater`](skills/devops/github-auto-updater/SKILL.md) | Skill | DevOps | Publicação de releases, verificação manual e periódica, aviso de versão nova e instalação por escolha do usuário. |
 
+### 🎮 Game Dev
+
+| Recurso | O que faz |
+| --- | --- |
+| [`electron-game-release`](skills/game-dev/electron-game-release/SKILL.md) | Inspeciona o projeto atual, confirma os dados e gera scripts de build, empacotamento, assinatura e release para jogos Electron. |
+
+Para usar depois de instalar a skill, abra o repositório do jogo e peça “Use $electron-game-release para preparar os scripts de distribuição deste projeto”. Veja [como funciona a confirmação](skills/README.md#game-dev).
+
 <a id="instalacao"></a>
 ## 🚀 Como usar
 
