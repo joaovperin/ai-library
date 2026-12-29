@@ -1,11 +1,15 @@
 ---
 name: blender-local-setup
-description: Configurar ou diagnosticar Blender local no Windows, complemento MCP for Blender, clientes Codex e Antigravity, atalho e teste de conexão. Usar também quando o pré-voo 3D indicar componente ausente.
+description: Configurar ou diagnosticar Blender local no Windows, complemento MCP for Blender, clientes Codex, Orca, Antigravity e OpenCode, atalho e teste de conexão. Usar também quando o pré-voo 3D indicar componente ausente.
+permissions:
+  - env
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Blender local com MCP
+
+O escopo env descreve a leitura das quatro variáveis locais de conexão, modo seguro e telemetria em preview.py. Cada autorização de captura é separada.
 
 ## Pré-voo para outras skills
 
@@ -58,6 +62,26 @@ if (-not (Test-Path -LiteralPath $link)) {
     $shortcut.Save()
 }
 ```
+
+## Captura de viewport e perfil global
+
+Identifique o cliente, sua versão, o servidor local e o perfil efetivo antes de configurar. Ofereça uma vez a permissão persistente **só para blender.viewport_capture**. Explique que abrange a cena visível de qualquer projeto daquele perfil, inclusive arquivos abertos no futuro. Respeite uma decisão já registrada. Sem consentimento, mantenha a confirmação manual. Nunca estenda a autorização a execução de código, outros servidores ou ferramentas. Confira as regras gerenciadas, preserve recusas e faça backup dos arquivos afetados fora do projeto. Não copie credenciais entre perfis.
+
+Com consentimento, mescle a regra no escopo do usuário em cada cliente solicitado. Preserve configurações e comentários existentes, não crie entradas duplicadas e confira o identificador real da ferramenta.
+
+- [Codex](https://developers.openai.com/codex/config-reference/) usa `[mcp_servers.blender.tools.viewport_capture]` com `approval_mode = "approve"` em config.toml. Confira CODEX_HOME, inclusive o perfil de conta usado pelo Orca, e o perfil padrão quando solicitado. Só configure a tabela onde o servidor já estiver cadastrado.
+- [Antigravity CLI e ACP](https://antigravity.google/docs/permissions/) usam `mcp(blender/viewport_capture)` na lista permissions.allow de ~/.gemini/antigravity-cli/settings.json. A aplicação gráfica tem gestão própria. Não considere a regra da CLI como aceite no aplicativo.
+- [OpenCode](https://opencode.ai/docs/permissions/) v2 usa a lista permissions de ~/.config/opencode/opencode.json ou jsonc. Para o servidor blender, a entrada é `{"action":"blender_viewport_capture","resource":"*","effect":"allow"}`. O recurso é o argumento da ferramenta específica. Verifique o esquema antes de adaptar para v1 ou outro cliente.
+- Outros ambientes devem oferecer uma regra persistente equivalente por ferramenta. Se só houver permissão ampla, mantenha a confirmação individual e informe o limite.
+
+### Painel do Orca
+
+Teste separadamente o painel de MCP Apps. O Orca observado em dezembro de 2026 confirma por chamada quando falta readOnlyHint. A regra do agente pode não afetar essa janela. Não mude anotações, controles do host ou outras permissões. No MCP for Blender 2.7.1, o painel pode repetir a chamada automática após 15 s.
+
+Com autorização para as capturas automáticas, existe a opção local [preview.py](scripts/preview.py). Explique o comportamento. O servidor prepara a captura após execute_code quando o painel consultou a prévia nos últimos 1,1 s. Agrupa edições por 350 ms, usa a própria captura temporária e atualiza o cache do painel. Um painel fechado recentemente ainda pode receber uma última atualização. Acesso manual, outras operações, falhas ou um painel desatualizado ainda podem pedir confirmação. A integração depende de APIs internas da versão 2.7.1 e fica inativa em outras versões.
+
+Após revisão, copie o script para $base e use como argumentos do Python local o caminho absoluto de preview.py e `--preview-after-edit` somente nos perfis Orca solicitados. Preserve o ambiente seguro acima, o loopback e a telemetria desativada. Recarregue o MCP em nova sessão. Com uma cópia descartável, verifique duas edições, atualização e ausência de novos pedidos automáticos. Confira que leitura simples e painel fechado não geram imagens e que as demais permissões permanecem iguais. Diferencie o teste do servidor do teste da interface. Para desfazer, restaure os argumentos originais e remova somente as regras adicionadas. Para lotes, prefira renderizações locais sem painel.
+
 
 ## Aceite e recuperação
 
