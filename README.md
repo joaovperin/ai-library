@@ -20,7 +20,7 @@ A **AI Library** reúne recursos que reutilizo ao trabalhar com assistentes de I
 | Categoria | Para que serve | Disponibilidade |
 | --- | --- | --- |
 | [Skills](skills/README.md) | Ensinar um procedimento ao assistente, como publicar uma nova versão de um app. | Disponível |
-| Agentes | Definir um papel, as ferramentas permitidas e o resultado esperado para uma tarefa. | Planejado |
+| [Agentes](agents/game-dev/optimizer/README.md) | Definir um papel, as ferramentas permitidas e o resultado esperado para uma tarefa. | Disponível |
 | Servidores MCP | Conectar assistentes a ferramentas e fontes de dados pelo Model Context Protocol. | Planejado |
 
 ### Disponível para instalar
@@ -30,6 +30,8 @@ A **AI Library** reúne recursos que reutilizo ao trabalhar com assistentes de I
 | [`github-auto-updater`](skills/devops/github-auto-updater/SKILL.md) | Skill | DevOps | Publicação de releases, verificação manual e periódica, aviso de versão nova e instalação por escolha do usuário. |
 
 ### 🎮 Game Dev
+
+O agente [**Optimizer**](agents/game-dev/optimizer/README.md) investiga problemas de desempenho, executa comparações e mantém um histórico local por jogo. O [perfil para Codex](agents/game-dev/optimizer/optimizer.toml) inclui casos de diagnóstico, soluções e tentativas descartadas.
 
 | Recurso | O que faz |
 | --- | --- |
