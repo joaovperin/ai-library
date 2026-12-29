@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.3
+- Declara as capacidades de leitura, escrita e ambiente usadas pelos scripts e documenta seus limites sem pré-aprovar ferramentas.
+
 ## 1.4.2
 - Usa exemplos genéricos na distribuição pública e mantém os workflows pagos fora da instalação local.
 

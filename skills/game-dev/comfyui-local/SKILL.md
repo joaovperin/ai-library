@@ -1,11 +1,19 @@
 ---
 name: comfyui-local
 description: "Usar ComfyUI 100% local e gratuito via HTTP (scripts Python, sem MCP e sem nós Partner API/nuvem) para criar e validar assets de jogos com workflows prontos e testados (Arquitetura Híbrida: Opção A Humanoides e Opção B Universal/Criaturas) e guardrails estritos de licença comercial."
+permissions:
+  - env
+  - file_read
+  - file_write
 metadata:
-  version: "1.4.2"
+  version: "1.4.3"
 ---
 
 # ComfyUI para produção de jogos (100% Local · 0 Créditos)
+
+## Escopo dos scripts locais
+
+A declaração de capacidades documenta o que os scripts usam. Preserve as confirmações do cliente. Leia apenas os arquivos do projeto, os modelos e as configurações necessárias. Restrinja a escrita a entradas e saídas do ComfyUI, resultados, metadados e logs da tarefa. Os scripts usam LOCALAPPDATA, COMFY_ROOT e MIA_MODELS_PATH para localizar a instalação e ajustam MIA_MODELS_PATH e KMP_DUPLICATE_LIB_OK no processo de inferência. Não registre segredos. A comunicação do cliente HTTP externo a este pacote deve permanecer no ComfyUI local.
 
 ## Antes de planejar um modelo 3D
 
