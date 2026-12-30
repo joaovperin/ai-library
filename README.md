@@ -29,6 +29,7 @@ A **AI Library** reúne recursos que reutilizo ao trabalhar com assistentes de I
 | --- | --- | --- | --- |
 | [`ai-library-updater`](skills/devops/ai-library-updater/SKILL.md) | Skill | DevOps | Atualiza skills instaladas a partir da AI Library perguntando se deseja atualizar todas, um tema específico ou uma única skill. |
 | [`github-auto-updater`](skills/devops/github-auto-updater/SKILL.md) | Skill | DevOps | Publicação de releases, verificação manual e periódica, aviso de versão nova e instalação por escolha do usuário. |
+| [`github-pages-marketing`](skills/devops/github-pages-marketing/SKILL.md) | Skill | DevOps | Cria landing page de marketing no GitHub Pages com GitHub Actions e botões de apoio opt-in (Buy Me a Coffee, Pix, GitHub), perguntando tudo antes de editar. |
 
 ### 🎮 Game Dev
 
