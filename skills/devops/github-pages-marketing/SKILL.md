@@ -40,9 +40,10 @@ Critério de conclusão da etapa 1: você conhece a visibilidade do repositório
      - Outros canais (GitHub Sponsors, Ko-fi, e-mail de contato, redes sociais, comunidade).
    - **Links e dados exatos**: para cada item escolhido, peça (ou confirme) a URL completa, nome do autor, chave Pix e rótulo da chave (ex.: chave aleatória, e-mail). Nunca invente URLs ou chaves.
    - **Formato e posicionamento dos botões**: ofereça os padrões descritos em [`references/support-components.md`](references/support-components.md) (card dedicado "Sobre & Apoie", pílula discreta no rodapé, botão "Copiar Pix" em 1 clique com fallback visual, seção "Autor & Apoio" no `README.md`, ou botões/badges no topo) e confirme exatamente quais formatos e posições o usuário quer.
-4. **Automação (GitHub Actions e Pages)**:
+4. **Automação (GitHub Actions, Pages e PR)**:
    - Confirmar criação de `.github/workflows/pages.yml` com deploy automático na branch principal (filtrado pelos caminhos da página e assets) e disparo manual (`workflow_dispatch`).
    - Perguntar se haverá domínio customizado (`CNAME`) ou uso da URL padrão `https://<usuario>.github.io/<repositorio>/`.
+   - Sugerir explicitamente o fluxo de entrega: perguntar se o usuário quer que você já **ative o GitHub Pages com `Source: GitHub Actions` no repositório** (e preencha o campo Website) e **abra uma PR para a branch principal**, para que a página suba automaticamente assim que a PR for aceita.
 
 Critério de conclusão da etapa 2: todas as escolhas (seções, tema, canais de apoio, links exatos, formatos dos botões, escopo de documentação e workflow) estão explicitamente confirmadas pelo usuário.
 
@@ -77,9 +78,10 @@ Crie `.github/workflows/pages.yml` usando como base [`references/pages-workflow.
 1. **Validação local**:
    - Simule localmente o empacotamento do artefato `_site/` e confirme que todos os caminhos relativos (CSS, JS, favicon, imagens) existem.
    - Valide a sintaxe do YAML do workflow e execute os testes/validações do projeto para garantir que nada foi quebrado.
-2. **Ativação do GitHub Pages**:
-   - Configurar arquivos localmente e alterar configurações remotas são etapas distintas. Só faça push ou altere configurações via `gh` com autorização explícita do usuário.
-   - Informe o passo final no GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions** (e, opcionalmente, preencher o campo **Website** do repositório com a URL publicada).
+2. **Ativação do GitHub Pages e PR**:
+   - Configurar arquivos localmente e alterar configurações remotas são etapas distintas. Só faça push, abra PR ou altere configurações via `gh` com autorização explícita do usuário.
+   - Se o usuário ainda não tiver respondido na entrevista, sugira explicitamente: *"Quer que eu já ative o GitHub Pages (`Source: GitHub Actions`) no repositório e abra uma PR para a branch principal? Assim que você aceitar a PR, a página será publicada automaticamente."*
+   - Com autorização, ative via `gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow`, atualize a homepage (`gh repo edit --homepage <url>`) e abra a PR; caso contrário, informe o passo manual: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## Manutenção da skill
 
