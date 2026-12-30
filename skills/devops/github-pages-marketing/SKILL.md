@@ -1,13 +1,13 @@
 ---
 name: github-pages-marketing
 metadata:
-  version: "1.1.0"
-description: Criar e configurar GitHub Pages de divulgação e showcase para repositórios abertos (ferramentas, jogos, demos jogáveis e experimentos técnicos) com catálogo de temas, workflow de GitHub Actions e blocos opcionais de apoio (Buy Me a Coffee, Pix, GitHub, itch.io e afins), perguntando tudo ao usuário antes de adicionar qualquer item.
+  version: "1.2.0"
+description: Criar e configurar GitHub Pages de divulgação e showcase para repositórios abertos (ferramentas, bibliotecas/coleções de recursos, jogos, demos jogáveis e experimentos técnicos) com catálogo de temas, workflow de GitHub Actions e blocos opcionais de apoio (Buy Me a Coffee, Pix, GitHub, itch.io e afins), perguntando tudo ao usuário antes de adicionar qualquer item.
 ---
 
 # GitHub Pages de Divulgação, Showcase e Apoio
 
-Use esta skill para criar ou atualizar uma landing page de divulgação ou showcase no GitHub Pages — seja para ferramentas open source, **jogos independentes**, **demos jogáveis** ou **cenários de testes/experimentos técnicos** (não necessariamente um produto comercial) —, configurar o deploy automático via GitHub Actions, revisar a documentação relacionada e incluir links ou botões de apoio somente quando o usuário solicitar.
+Use esta skill para criar ou atualizar uma landing page de divulgação ou showcase no GitHub Pages — seja para ferramentas open source, **bibliotecas e coleções de recursos** (como repositórios de skills, agentes, workflows, templates ou documentação mantidos para uso pessoal e abertos à comunidade), **jogos independentes**, **demos jogáveis** ou **cenários de testes/experimentos técnicos** (não necessariamente um produto comercial) —, configurar o deploy automático via GitHub Actions, revisar a documentação relacionada e incluir links ou botões de apoio somente quando o usuário solicitar.
 
 ## 1. Inspeção inicial (somente leitura)
 
@@ -30,10 +30,14 @@ Critério de conclusão da etapa 1: você conhece a visibilidade do repositório
    - Idioma(s) da página (ex.: português brasileiro, inglês, bilíngue).
    - Perfil do projeto e seções desejadas:
      - **Ferramentas/apps**: hero com CTA de download/uso, grade de recursos, galeria de screenshots com lightbox, passo a passo "Como começar", integrações, requisitos/limites, FAQ, rodapé.
+     - **Bibliotecas e coleções de recursos (open source / uso pessoal aberto)**: hero editorial explicando o propósito da coleção (mantida continuamente e aberta a qualquer interessado), mapa visual da organização de pastas/categorias, catálogo resumido por temas, fluxo recomendado de instalação e atualização (incluindo CLI ou skill/ferramenta dedicada), guia rápido de uso/contribuição, sobre & apoio (opt-in) e rodapé.
+     - **Instalação agêntica (sugerir apenas em projetos relacionados a IA)**: em repositórios de skills, agentes, MCPs ou ferramentas de IA, ofereça incluir uma abordagem "Peça direto ao agente" com card expansível contendo um prompt pronto e botão **Copiar prompt** em 1 clique (além de botão **Copiar** nos blocos de comandos CLI).
      - **Jogos, demos e experimentos técnicos (showcase)**: hero atmosférico com CTA para jogar/baixar (ex.: itch.io, demo web ou release), sinopse/ambientação, bastidores técnicos (engine, pipeline de assets 3D/IA, agentes, otimizações de renderização), controles suportados (teclado/mouse, gamepad, toque), galeria de artes/screenshots com lightbox, sobre o experimento e rodapé.
    - Escopo de revisão de documentação: se deseja revisar também `README.md` (destacar link para jogar/baixar, link da página publicada), `docs/` e `backlog.md`.
 2. **Tema visual e tecnologia**:
-   - Apresente os temas disponíveis em [`references/themes.md`](references/themes.md) (com nome e breve descrição), além da opção de derivar a paleta diretamente das screenshots/UI do projeto ou usar um tema personalizado.
+   - Apresente os temas disponíveis em [`references/themes.md`](references/themes.md) (com nome e breve descrição), além da opção de derivar a paleta diretamente das screenshots/UI do projeto, usar um tema personalizado ou **combinar múltiplos temas**:
+     - Se o usuário escolher **2 temas (um claro e um escuro)**, inclua um **switch modo claro/escuro** no cabeçalho com persistência em `localStorage`.
+     - Se o usuário escolher **mais de 2 temas** (ou 2 temas da mesma luminosidade), inclua um **seletor de temas** discreto no cabeçalho.
    - Estrutura dos arquivos: site estático puro em HTML/CSS/JS em pasta dedicada (`site/`, padrão recomendado) ou gerador já presente no projeto.
 3. **Canais de divulgação e apoio (opt-in estrito)**:
    - Pergunte explicitamente quais canais incluir — **adicione apenas os solicitados**:

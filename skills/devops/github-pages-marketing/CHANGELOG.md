@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.0
+- Adiciona perfil de bibliotecas e colecoes de recursos (skills, agentes, workflows) para projetos abertos, suporte a instalacao agentica com prompt copiavel (em projetos de IA) e combinacao de multiplos temas (switch claro/escuro ou seletor no topo).
+
 ## 1.1.0
 - Adiciona suporte a showcases de jogos/experimentos tecnicos (itch.io, bastidores de engine/IA) e tema game-showcase-atmospheric.
 
