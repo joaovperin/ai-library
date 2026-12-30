@@ -1,0 +1,4 @@
+# Changelog
+
+## 1.0.0
+- Versão inicial com entrevista obrigatória antes de editar, catálogo extensível de temas de referência (`references/themes.md`), especificações autocontidas de botões e blocos de apoio (`references/support-components.md`) para Buy Me a Coffee, Pix e GitHub, e template de workflow oficial para GitHub Pages (`references/pages-workflow.yml`).

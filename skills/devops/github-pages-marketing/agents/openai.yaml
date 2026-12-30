@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Pages de Marketing"
+  short_description: "Crie landing page no GitHub Pages com Actions e apoio opt-in"
+  default_prompt: "Use $github-pages-marketing para revisar a documentação, perguntar quais seções, links e botões de apoio incluir e configurar uma GitHub Pages com deploy automático via GitHub Actions."

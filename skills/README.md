@@ -11,6 +11,7 @@ Cada skill tem uma pasta própria dentro de um tema. O arquivo `SKILL.md` conté
 | --- | --- |
 | [`ai-library-updater`](devops/ai-library-updater/SKILL.md) | Atualiza skills instaladas a partir da AI Library perguntando se deseja atualizar todas, um tema específico ou uma única skill. |
 | [`github-auto-updater`](devops/github-auto-updater/SKILL.md) | Publica releases na `main`, verifica atualizações e instala apenas por escolha do usuário. |
+| [`github-pages-marketing`](devops/github-pages-marketing/SKILL.md) | Cria landing page de marketing no GitHub Pages com GitHub Actions e botões de apoio opt-in (Buy Me a Coffee, Pix, GitHub), perguntando tudo antes de editar. |
 
 <a id="game-dev"></a>
 ## 🎮 Game Dev
