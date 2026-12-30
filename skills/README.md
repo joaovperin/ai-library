@@ -19,6 +19,7 @@ Escolha as skills conforme a tarefa. Para uma primeira análise, registre a cena
 
 | Skill | Quando usar |
 | --- | --- |
+| [`static-environment-art`](game-dev/static-environment-art/SKILL.md) | Prototipa objetos estáticos e vegetação 3D, confere identidade visual e mede lotes instanciados. |
 | [`game-render-performance`](game-dev/game-render-performance/SKILL.md) | Localiza gargalos de CPU, GPU e memória, analisa tempos de quadro e inventaria cenas glTF. |
 | [`game-lighting-pbr`](game-dev/game-lighting-pbr/SKILL.md) | Compara materiais, iluminação, sombras e alternativas de baking com referências visuais fixas. |
 | [`game-post-processing`](game-dev/game-post-processing/SKILL.md) | Mede o custo dos efeitos, avalia HDR e verifica artefatos temporais em movimento. |

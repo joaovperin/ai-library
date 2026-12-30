@@ -1,0 +1,4 @@
+interface:
+  display_name: "Objetos estáticos de cenário"
+  short_description: "Crie e valide objetos, vegetação e lavouras em jogos 3D"
+  default_prompt: "Use $static-environment-art para prototipar e integrar um lote de objetos estáticos de cenário com validação visual e de desempenho."

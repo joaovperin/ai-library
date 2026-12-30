@@ -44,6 +44,7 @@ A **AI Library** reúne recursos que reutilizo ao trabalhar com assistentes de I
 
 | Recurso | O que faz |
 | --- | --- |
+| [`static-environment-art`](skills/game-dev/static-environment-art/SKILL.md) | Prototipa objetos estáticos e vegetação 3D, confere identidade visual e mede lotes instanciados. |
 | [`game-render-performance`](skills/game-dev/game-render-performance/SKILL.md) | Localiza gargalos de CPU, GPU e memória, analisa tempos de quadro e inventaria cenas glTF. |
 | [`game-lighting-pbr`](skills/game-dev/game-lighting-pbr/SKILL.md) | Compara materiais, iluminação, sombras e alternativas de baking com referências visuais fixas. |
 | [`game-post-processing`](skills/game-dev/game-post-processing/SKILL.md) | Mede o custo dos efeitos, avalia HDR e verifica artefatos temporais em movimento. |
