@@ -1,7 +1,7 @@
 ---
 name: github-pages-marketing
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 description: Criar e configurar GitHub Pages de marketing para repositórios abertos com catálogo de temas, workflow de GitHub Actions e blocos opcionais de apoio (Buy Me a Coffee, Pix, GitHub e afins), perguntando tudo ao usuário antes de adicionar qualquer item.
 ---
 
@@ -22,7 +22,9 @@ Critério de conclusão da etapa 1: você conhece a visibilidade do repositório
 
 ## 2. Entrevista obrigatória antes de editar
 
-**Nunca crie arquivos nem adicione botões, links de apoio ou seções antes de confirmar tudo com o usuário.** Leia [`references/themes.md`](references/themes.md) e [`references/support-components.md`](references/support-components.md), apresente o que foi detectado no repositório e faça uma entrevista completa cobrindo os 4 blocos abaixo (aproveitando o que o usuário já respondeu no pedido):
+**Nunca crie arquivos nem adicione botões, links de apoio ou seções antes de confirmar tudo com o usuário.** Leia [`references/themes.md`](references/themes.md) e [`references/support-components.md`](references/support-components.md), apresente o que foi detectado no repositório e faça uma entrevista completa cobrindo os 4 blocos abaixo (aproveitando o que o usuário já respondeu no pedido).
+
+- **Formato interativo e espera explícita**: quando o ambiente disponibilizar ferramenta interativa de perguntas (ex.: `ask_question`), use-a tanto na entrevista inicial quanto em eventuais rodadas complementares (por exemplo, para confirmar formatos/posições dos botões de apoio e coletar nome do autor, URL do Buy Me a Coffee, chave Pix ou domínio customizado via resposta inline/"Outro"). Sempre deixe explícito que a execução está pausada aguardando essa resposta antes de editar qualquer arquivo.
 
 1. **Conteúdo e estrutura da página**:
    - Idioma(s) da página (ex.: português brasileiro, inglês, bilíngue).
