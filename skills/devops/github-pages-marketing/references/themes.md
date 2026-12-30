@@ -8,6 +8,7 @@ Escolha um tema da tabela abaixo durante a entrevista, adapte-o às cores da int
 | `midnight-indigo` | Escuro slate (`#020617` / `#0F172A`) com acento índigo (`#818CF8`) e brilho sutil no topo | Web apps, SaaS indie, assistentes e produtos de produtividade |
 | `clean-editorial-light` | Claro minimalista (`#F8FAFC` / `#FFFFFF`) com tipografia de alto contraste (`#0F172A`) e acento azul-petróleo (`#0F766E`) | Bibliotecas open source, CLIs e projetos voltados à documentação |
 | `warm-creator` | Escuro carvão (`#121215`) com acento âmbar/dourado (`#FBBF24`) e superfícies quentes (`#1B1B20`) | Projetos criativos, ferramentas independentes e páginas com forte apelo de apoio |
+| `game-showcase-atmospheric` | Escuro cinematográfico (`#090B0E`) com névoa sutil, acento âmbar/emergência (`#D97706` / `#DC2626`) e detalhes clínicos (`#94A3B8`) | Showcases de jogos indie, terror, sci-fi, demos 3D/WebGPU e experimentos técnicos jogáveis |
 
 ---
 
@@ -46,6 +47,15 @@ Escolha um tema da tabela abaixo durante a entrevista, adapte-o às cores da int
   - Texto principal: `#F4F4F5`; texto secundário: `#A1A1AA`.
   - Acento primário (CTA): `#FBBF24` (hover `#FCD34D`, texto `#161105`).
 - **Componentes**: botões sólidos arredondados, cards amplos com destaque para história do projeto e seção de apoio integrada ao fluxo visual.
+
+### `game-showcase-atmospheric`
+- **Clima visual**: imersivo, cinematográfico e contido, pensado para divulgar jogos reais, demos jogáveis e laboratórios 3D sem parecer página comercial de SaaS.
+- **Paleta base**:
+  - Fundo principal: `#090B0E` com gradientes radiais discretos em vermelho-emergência (`rgba(185, 28, 28, 0.14)`) e névoa fria (`rgba(148, 163, 184, 0.08)`).
+  - Superfícies/cards: `rgba(17, 22, 28, 0.88)` com borda `rgba(148, 163, 184, 0.16)` e divisórias sutis.
+  - Texto principal: `#ECEFF4`; texto secundário: `#9AA5B4`; rótulos técnicos/monoespaçados: `#CBD5E1`.
+  - Acento primário (CTA de jogar/itch.io): `#DC2626` ou `#D97706` (hover luminoso, alto contraste) com acento secundário neutro/metálico.
+- **Componentes**: hero com arte/key-art em destaque (ratio 16:9 com vinheta), tags de stack/engine em fonte monoespaçada, cards de bastidores técnicos (assets, agentes, otimização), bloco de controles e galeria com lightbox.
 
 ---
 

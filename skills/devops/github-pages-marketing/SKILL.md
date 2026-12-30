@@ -1,13 +1,13 @@
 ---
 name: github-pages-marketing
 metadata:
-  version: "1.0.1"
-description: Criar e configurar GitHub Pages de marketing para repositórios abertos com catálogo de temas, workflow de GitHub Actions e blocos opcionais de apoio (Buy Me a Coffee, Pix, GitHub e afins), perguntando tudo ao usuário antes de adicionar qualquer item.
+  version: "1.1.0"
+description: Criar e configurar GitHub Pages de divulgação e showcase para repositórios abertos (ferramentas, jogos, demos jogáveis e experimentos técnicos) com catálogo de temas, workflow de GitHub Actions e blocos opcionais de apoio (Buy Me a Coffee, Pix, GitHub, itch.io e afins), perguntando tudo ao usuário antes de adicionar qualquer item.
 ---
 
-# GitHub Pages de Marketing e Apoio
+# GitHub Pages de Divulgação, Showcase e Apoio
 
-Use esta skill para criar ou atualizar uma landing page de divulgação no GitHub Pages, configurar o deploy automático via GitHub Actions, revisar a documentação relacionada e incluir links ou botões de apoio somente quando o usuário solicitar.
+Use esta skill para criar ou atualizar uma landing page de divulgação ou showcase no GitHub Pages — seja para ferramentas open source, **jogos independentes**, **demos jogáveis** ou **cenários de testes/experimentos técnicos** (não necessariamente um produto comercial) —, configurar o deploy automático via GitHub Actions, revisar a documentação relacionada e incluir links ou botões de apoio somente quando o usuário solicitar.
 
 ## 1. Inspeção inicial (somente leitura)
 
@@ -28,14 +28,17 @@ Critério de conclusão da etapa 1: você conhece a visibilidade do repositório
 
 1. **Conteúdo e estrutura da página**:
    - Idioma(s) da página (ex.: português brasileiro, inglês, bilíngue).
-   - Seções desejadas (ex.: hero com CTA de download/uso, grade de recursos, galeria de screenshots com lightbox, passo a passo "Como começar", integrações, requisitos/limites, FAQ, rodapé).
-   - Escopo de revisão de documentação: se deseja revisar também `README.md` (destacar download direto, link da página publicada), `docs/` e `backlog.md`.
+   - Perfil do projeto e seções desejadas:
+     - **Ferramentas/apps**: hero com CTA de download/uso, grade de recursos, galeria de screenshots com lightbox, passo a passo "Como começar", integrações, requisitos/limites, FAQ, rodapé.
+     - **Jogos, demos e experimentos técnicos (showcase)**: hero atmosférico com CTA para jogar/baixar (ex.: itch.io, demo web ou release), sinopse/ambientação, bastidores técnicos (engine, pipeline de assets 3D/IA, agentes, otimizações de renderização), controles suportados (teclado/mouse, gamepad, toque), galeria de artes/screenshots com lightbox, sobre o experimento e rodapé.
+   - Escopo de revisão de documentação: se deseja revisar também `README.md` (destacar link para jogar/baixar, link da página publicada), `docs/` e `backlog.md`.
 2. **Tema visual e tecnologia**:
    - Apresente os temas disponíveis em [`references/themes.md`](references/themes.md) (com nome e breve descrição), além da opção de derivar a paleta diretamente das screenshots/UI do projeto ou usar um tema personalizado.
    - Estrutura dos arquivos: site estático puro em HTML/CSS/JS em pasta dedicada (`site/`, padrão recomendado) ou gerador já presente no projeto.
 3. **Canais de divulgação e apoio (opt-in estrito)**:
    - Pergunte explicitamente quais canais incluir — **adicione apenas os solicitados**:
      - Repositório **GitHub** e/ou **Releases**;
+     - Plataforma de distribuição do jogo/demo (ex.: **itch.io**, Steam, demo web);
      - Créditos do **autor** (nome e link do perfil GitHub);
      - **Buy Me a Coffee**;
      - **Contribuição via Pix**;
@@ -55,7 +58,7 @@ Após a confirmação, implemente somente o que foi aprovado:
 - **Pasta dedicada sem duplicar binários**: coloque a landing page em pasta dedicada (ex.: `site/`) para separá-la de `docs/`. Quando screenshots já existirem em `docs/`, copie-os para `_site/assets/` no passo de build do workflow e use fallback local (`onerror`) no HTML para que o preview local também exiba as imagens sem duplicar arquivos PNG no Git.
 - **Qualidade e acessibilidade**:
   - Layout responsivo (desktop e mobile), contraste adequado, `skip-link`, semântica HTML5 e navegação por teclado.
-  - Metatags essenciais (`title`, `description`, Open Graph básico, `theme-color`, favicon SVG do projeto).
+  - Metatags essenciais e de compartilhamento social (obrigatório para boa divulgação): `title`, `description`, `theme-color`, favicon SVG do projeto, **Open Graph completo** (`og:type`, `og:url`, `og:title`, `og:description`, `og:image` usando URL absoluta da página publicada para que WhatsApp/Discord/LinkedIn/X carreguem a miniatura corretamente) e **Twitter Card** (`twitter:card="summary_large_image"`, `twitter:title`, `twitter:description`, `twitter:image`).
   - Links externos com `target="_blank" rel="noopener noreferrer"`.
   - Se houver galeria de screenshots, inclua lightbox leve com fechamento por `Esc` e clique fora.
   - Se houver download direto de release (`releases/latest/download/...`), pode consultar opcionalmente a tag mais recente via API pública do GitHub com fallback silencioso para a versão estática (sem quebrar offline ou sob rate limit).
