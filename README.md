@@ -8,7 +8,7 @@
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-0F766E)](https://agentskills.io/specification)
 [![MCP](https://img.shields.io/badge/Model_Context_Protocol-334155)](https://modelcontextprotocol.io/)
 
-[Catálogo](#catalogo) · [Instalação](#instalacao) · [Atualizações](#atualizacoes) · [Versionamento e Changelog](#criar)
+[Página da Biblioteca](https://joaovperin.github.io/ai-library/) · [Catálogo](#catalogo) · [Instalação](#instalacao) · [Atualizações](#atualizacoes) · [Versionamento e Changelog](#criar)
 
 </div>
 
@@ -174,3 +174,13 @@ python -B -m unittest discover -s tests -v
 Ao publicar um recurso, adicione um link ao catálogo e inclua um exemplo de uso. Documente os nomes das variáveis de ambiente necessárias e use valores fictícios nos exemplos.
 
 [Guia completo de skills](skills/README.md#criar) · [Orientações de manutenção (AGENTS.md)](AGENTS.md)
+
+---
+
+## ☕ Autor & Apoio
+
+Criado e mantido de forma independente por **[João V Perin](https://github.com/joaovperin)**.
+
+Se a AI Library ajuda no seu dia a dia e você quiser apoiar a manutenção contínua:
+- **Buy Me a Coffee:** https://buymeacoffee.com/joaovperin_dev
+- **Pix (chave aleatória):** `81bed730-e279-4074-bcff-2162ac9391f9`
