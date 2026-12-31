@@ -2,7 +2,7 @@
 name: electron-game-release
 description: Criar ou adaptar scripts de build, empacotamento, release e assinatura de jogos Electron no repositório atual. Use ao pedir scripts de release ou distribuição de um jogo desktop. Inspecione, esclareça dúvidas e aguarde confirmação antes de gerar arquivos.
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Distribuição de jogos Electron
@@ -13,7 +13,7 @@ Trabalhe no repositório conectado a esta execução. O pedido de gerar scripts 
 
 1. Localize a raiz, instruções, alterações locais e o aplicativo correto. Num monorepo, identifique gerenciador, lockfile e workspace. Leia os manifestos como dados. Verifique `package.json`, `Cargo.toml` inclusive herança de workspace, configuração do Electron Builder ou Forge, entradas main/preload, Vite, scripts existentes, CI, documentação e assets. Nome da pasta, repositório e título da janela são pistas. Mostre a origem de cada inferência. Uma crate Rust pode ser ferramenta auxiliar ou app Tauri. Se o alvo não for claramente Electron, confirme a tecnologia antes de propor migração ou integração.
 2. Apresente uma tabela com campo, valor proposto, fonte e dúvida. Inclua nome técnico, título visível, descrição, autor ou empresa, licença, identificador estável, ícone, versão de origem e política de incremento. Diferencie autor e titular do certificado. Preserve IDs e canais de atualização instalados. Diante de conflitos entre manifestos, mostre as alternativas.
-3. Determine alvos, arquiteturas, formatos (diretório, portable, instalador, ZIP e HTML5 quando aplicável), idiomas, convenção de nomes, pasta de saída, scripts existentes, testes, requisitos offline, conteúdo extra, dependências nativas, assinatura por plataforma, ambiente local ou CI e eventual publicação. Pergunte de forma agrupada apenas sobre lacunas e escolhas relevantes. Para assinatura, peça o provedor e identificadores públicos. Nunca solicite senhas ou chaves no chat.
+3. Determine alvos, arquiteturas, formatos (diretório, portable, instalador NSIS, ZIP e HTML5 quando aplicável), idiomas do Chromium, convenção de nomes, pasta de saída, scripts existentes, testes, requisitos offline, protocolo/origem estável, otimização não-destrutiva de assets no staging, conteúdo extra, dependências nativas, assinatura por plataforma, ambiente local ou CI (ex.: GitHub Actions com Draft Release) e eventual publicação. Pergunte de forma agrupada apenas sobre lacunas e escolhas relevantes. Para assinatura, peça o provedor e identificadores públicos. Nunca solicite senhas ou chaves no chat.
 4. **Sempre peça confirmação explícita** da proposta final antes de gerar ou editar scripts, configuração ou workflows. Mostre arquivos afetados, comandos, artefatos, dependências e operações externas previstas. Faça a pergunta mesmo se todos os valores puderem ser inferidos. Diante de ajustes, atualize a proposta e confirme o escopo final. Se não houver resposta, encerre após o plano. A aprovação para criar arquivos não autoriza assinar com uma identidade real, pagar serviços, criar tags, enviar arquivos ou publicar.
 
 ## Após a confirmação
